@@ -569,3 +569,11 @@ export async function signedUrls(
   for (const row of data) if (row.path && row.signedUrl) out[row.path] = row.signedUrl;
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// Conta
+// ---------------------------------------------------------------------------
+/** Troca a própria senha e encerra a exigência de troca no primeiro acesso. */
+export async function changeOwnPassword(client: AlphasClient, newPassword: string) {
+  check(await client.rpc('change_own_password', { p_new_password: newPassword }));
+}

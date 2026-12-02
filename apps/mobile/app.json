@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "ALPHAS SYSTEM",
+    "slug": "alphas-system",
+    "scheme": "alphas",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080B10",
+    "icon": "./assets/icon.png",
+    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#080B10" },
+    "ios": { "bundleIdentifier": "br.org.esperanca.alphas", "supportsTablet": true },
+    "android": {
+      "package": "br.org.esperanca.alphas",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#080B10" }
+    },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      ["expo-notifications", { "color": "#2475B8" }]
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}

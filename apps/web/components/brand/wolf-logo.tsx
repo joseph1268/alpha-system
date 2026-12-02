@@ -1,4 +1,4 @@
-import { WOLF_SVG } from '@/lib/brand/wolf-svg';
+import { WOLF_SVG } from '@alphas/shared';
 import { cn } from '@/lib/utils';
 import { APP_NAME } from '@alphas/shared';
 

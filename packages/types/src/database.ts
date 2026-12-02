@@ -410,6 +410,9 @@ isOneToOne: false
             "assign_mission":
 { Args: { "p_member_ids"?: (string)[],"p_mission_id": string }; Returns: number
                            },
+"change_own_password":
+{ Args: { "p_new_password": string }; Returns: undefined
+                           },
 "current_member_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
