@@ -50,9 +50,18 @@ export function friendlyError(error: { message?: string; code?: string } | null 
   }
 }
 
-function check<T>(res: { data: T; error: { message?: string; code?: string } | null }): T {
+type Res<T> = { data: T; error: { message?: string; code?: string } | null };
+
+/** Lança ServiceError amigável; retorna o dado (não nulo em caso de sucesso). */
+function check<T>(res: Res<T>): NonNullable<T> {
   if (res.error) throw new ServiceError(friendlyError(res.error), res.error.code);
-  return res.data;
+  return res.data as NonNullable<T>;
+}
+
+/** Variante para consultas que podem não retornar registro (maybeSingle). */
+function checkMaybe<T>(res: Res<T>): T | null {
+  if (res.error) throw new ServiceError(friendlyError(res.error), res.error.code);
+  return res.data ?? null;
 }
 
 // ---------------------------------------------------------------------------
@@ -118,12 +127,12 @@ export async function listMembers(client: AlphasClient, filters: MemberFilters =
 }
 
 export async function getMember(client: AlphasClient, id: string) {
-  return check(await client.from('members').select('*').eq('id', id).maybeSingle());
+  return checkMaybe(await client.from('members').select('*').eq('id', id).maybeSingle());
 }
 
 /** Dados privados (somente líderes — RLS retorna vazio para membros). */
 export async function getMemberPrivate(client: AlphasClient, id: string) {
-  return check(await client.from('members_private').select('*').eq('member_id', id).maybeSingle());
+  return checkMaybe(await client.from('members_private').select('*').eq('member_id', id).maybeSingle());
 }
 
 export async function createMember(
@@ -180,7 +189,7 @@ function normalizeEvaluation(raw: RawEvaluation): EvaluationWithItems {
 }
 
 export async function getEvaluation(client: AlphasClient, id: string): Promise<EvaluationWithItems | null> {
-  const data = check(await client.from('evaluations').select(EVALUATION_SELECT).eq('id', id).maybeSingle());
+  const data = checkMaybe(await client.from('evaluations').select(EVALUATION_SELECT).eq('id', id).maybeSingle());
   return data ? normalizeEvaluation(data as unknown as RawEvaluation) : null;
 }
 
@@ -189,7 +198,7 @@ export async function findEvaluation(
   memberId: string,
   sunday: string,
 ): Promise<EvaluationWithItems | null> {
-  const data = check(
+  const data = checkMaybe(
     await client
       .from('evaluations')
       .select(EVALUATION_SELECT)
@@ -324,7 +333,7 @@ export async function listEvents(
 }
 
 export async function getEvent(client: AlphasClient, id: string): Promise<EventWithCategory | null> {
-  return check(
+  return checkMaybe(
     await client.from('events').select('*, event_categories(name, color, key)').eq('id', id).maybeSingle(),
   ) as unknown as EventWithCategory | null;
 }
@@ -394,7 +403,7 @@ export async function listMissions(client: AlphasClient, status?: 'active' | 'co
 }
 
 export async function getMission(client: AlphasClient, id: string) {
-  return check(
+  return checkMaybe(
     await client
       .from('missions')
       .select('*, mission_assignments(id, member_id, status, verified_at, note), achievements(name, icon, color)')

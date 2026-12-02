@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/* ALPHAS SYSTEM — tokens de design
+   Paleta institucional: preto profundo, grafite, cinza metálico, azul aço,
+   azul claro e branco gelo. Tema escuro (noite na floresta). */
+@theme {
+  --color-abyss: #080b10;
+  --color-graphite: #151b24;
+  --color-graphite-2: #1b2330;
+  --color-metal: #303b49;
+  --color-metal-light: #4a5768;
+  --color-steel: #2475b8;
+  --color-steel-hover: #2b86d1;
+  --color-sky: #60a5fa;
+  --color-ice: #f1f5f9;
+  --color-mist: #9aa7b8;
+
+  --color-gold: #e9b949;
+  --color-silver: #c3ccd8;
+  --color-bronze: #c98a52;
+  --color-success: #3fb27f;
+  --color-warning: #e0a63a;
+  --color-danger: #e5605b;
+
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-abyss);
+  color: var(--color-ice);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco sempre visível para navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+/* Curvas de nível (mapa topográfico) — assinatura visual discreta */
+.topo-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M-20 420c80-40 120-120 210-130s150 60 240 40 120-90 190-110'/%3E%3Cpath d='M-20 450c90-40 130-110 220-118s150 70 236 52 130-84 184-100'/%3E%3Cpath d='M-20 480c96-36 140-98 230-104s150 78 232 62 136-76 178-90'/%3E%3Cpath d='M-20 360c70-46 104-140 196-152s156 46 248 22 108-104 196-128'/%3E%3Cpath d='M-20 330c62-52 96-152 188-166s160 36 254 10 100-114 198-140'/%3E%3Cpath d='M-20 300c54-58 88-164 180-180s166 28 260-2 92-122 200-152'/%3E%3Cpath d='M260 210c30-30 80-34 104-6s6 70-36 74-98-38-68-68z'/%3E%3Cpath d='M282 214c20-18 54-20 68-2s2 44-24 46-62-24-44-44z'/%3E%3Cpath d='M-20 520c104-30 150-84 240-88s152 86 228 74 140-66 172-78'/%3E%3Cpath d='M-20 560c110-24 160-70 250-72s154 92 224 84 142-56 166-66'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de rolagem discreta */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-metal) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Impressão de relatórios: fundo branco, somente a área do relatório */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  [data-shell] {
+    display: block !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .print-area {
+    display: block !important;
+    color: #000 !important;
+  }
+  .print-area * {
+    color: #000 !important;
+    border-color: #999 !important;
+    background: transparent !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
