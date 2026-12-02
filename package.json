@@ -14,7 +14,6 @@
     "start": "pnpm --filter @alphas/web start",
     "mobile": "pnpm --filter @alphas/mobile start",
     "typecheck": "pnpm -r --parallel typecheck",
-    "lint": "pnpm --filter @alphas/web lint",
     "test": "pnpm test:unit && pnpm test:integration",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
