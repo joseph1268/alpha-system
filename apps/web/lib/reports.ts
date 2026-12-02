@@ -89,8 +89,9 @@ export async function buildReport(type: ReportType, ctx: Ctx): Promise<ReportDat
           total: mine.reduce((s, e) => s + e.total_score, 0),
           avg: avg == null ? null : fmt(avg),
           pct: avg == null ? null : pct(toPercent(avg)),
-          best: best ? best.name : null,
-          worst: worst && worst.average! < 40 ? worst.name : null,
+          // Empate entre todas as categorias: não há destaque nem ponto fraco a apontar.
+          best: best && worst && best.average! > worst.average! ? best.name : null,
+          worst: best && worst && worst.average! < best.average! ? worst.name : null,
         };
       });
       const avgAll = average(evals.map((e) => e.total_score));
@@ -278,11 +279,11 @@ export async function buildReport(type: ReportType, ctx: Ctx): Promise<ReportDat
       const all = await listMemberAchievements(supabase);
       const rows = all
         .filter((a) => {
-          const d = a.awarded_at.slice(0, 10);
+          const d = a.reference_date ?? a.awarded_at.slice(0, 10);
           return d >= period.start && d <= period.end && (!ctx.memberIds.length || ctx.memberIds.includes(a.member_id));
         })
         .map((a) => ({
-          date: formatDateBR(a.awarded_at.slice(0, 10)),
+          date: formatDateBR(a.reference_date ?? a.awarded_at.slice(0, 10)),
           name: a.members?.full_name ?? nameOf.get(a.member_id) ?? '—',
           ach: a.achievements?.name ?? '—',
           origin: a.is_automatic ? 'Automática' : 'Manual',

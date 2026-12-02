@@ -19,3 +19,5 @@ supabase/.branches
 supabase/.temp
 .DS_Store
 *.log
+**/e2e/.state/
+test-results/

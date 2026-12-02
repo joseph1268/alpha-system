@@ -69,10 +69,10 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
         actions={isLeader && <Button asChild><Link href="/agenda/novo"><Plus />Novo evento</Link></Button>}
       />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <nav className="flex rounded-[var(--radius-control)] border border-metal p-0.5" aria-label="Visualização">
+        <nav className="flex max-w-full overflow-x-auto rounded-[var(--radius-control)] border border-metal p-0.5" aria-label="Visualização">
           {VIEWS.map((v) => (
             <Link key={v.key} href={link({ ver: v.key })} aria-current={view === v.key ? 'page' : undefined}
-              className={cn('rounded px-3 py-1.5 text-[13px]', view === v.key ? 'bg-steel text-white' : 'text-mist hover:text-ice')}>
+              className={cn('shrink-0 rounded px-3 py-1.5 text-[13px]', view === v.key ? 'bg-steel text-white' : 'text-mist hover:text-ice')}>
               {v.label}
             </Link>
           ))}

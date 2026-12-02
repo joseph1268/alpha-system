@@ -99,7 +99,7 @@ export default async function AchievementsPage() {
                     <Td className="font-medium">{e.members?.full_name}</Td>
                     <Td>{e.achievements?.name}</Td>
                     <Td><Badge tone={e.is_automatic ? 'info' : 'neutral'}>{e.is_automatic ? 'Automática' : 'Manual'}</Badge></Td>
-                    <Td className="tabular">{formatDateBR(e.awarded_at.slice(0, 10))}</Td>
+                    <Td className="tabular">{formatDateBR(e.reference_date ?? e.awarded_at.slice(0, 10))}</Td>
                     <Td className="max-w-[240px] text-mist">{e.note ?? '—'}</Td>
                     <Td className="text-right">{!e.is_automatic && <RevokeButton id={e.id} />}</Td>
                   </Tr>

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 export function Panel({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <section
-      className={cn('rounded-[var(--radius-panel)] border border-metal/70 bg-graphite', className)}
+      className={cn('min-w-0 rounded-[var(--radius-panel)] border border-metal/70 bg-graphite', className)}
       {...props}
     />
   );
