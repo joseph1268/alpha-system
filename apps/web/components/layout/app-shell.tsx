@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Bell, LogOut, Menu, X } from 'lucide-react';
-import { MOTTO } from '@alphas/shared';
+import { unit } from '@/lib/unit';
 import { Wordmark } from '@/components/brand/wolf-logo';
 import { cn } from '@/lib/utils';
 import { navFor } from './nav';
@@ -68,7 +68,7 @@ export function AppShell({ isLeader, memberId, userName, unread, children }: She
       <aside className="no-print topo-bg sticky top-0 hidden h-dvh flex-col gap-6 border-r border-metal/60 bg-graphite/60 px-4 py-6 lg:flex">
         <Link href="/dashboard" className="px-2"><Wordmark /></Link>
         <div className="flex-1 overflow-y-auto">{nav}</div>
-        <p className="px-2 font-display text-[11px] leading-snug tracking-[0.12em] text-mist/70">{MOTTO}</p>
+        <p className="px-2 font-display text-[11px] leading-snug tracking-[0.12em] text-mist/70">{unit.motto}</p>
         {footer}
       </aside>
 

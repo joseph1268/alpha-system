@@ -13,6 +13,7 @@ import { Table, Td, Th, Tr } from '@/components/ui/table';
 import { PasswordForm } from '@/components/password-form';
 import { cn } from '@/lib/utils';
 import { CategoryEditor, LeaderAccountActions, NewLeaderDialog, ScoreLevelEditor, SignOutEverywhere, UnitSettingsForm } from './settings-forms';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Configurações' };
 
@@ -77,7 +78,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <Panel className="lg:col-span-2">
             <PanelHeader title="Privacidade e seus dados" icon={<ShieldCheck />} />
             <PanelBody className="flex flex-col gap-2 text-sm text-ice/90">
-              <p>Seus dados pessoais são usados somente para a gestão da Unidade Alphas, conforme a LGPD.</p>
+              <p>{`Seus dados pessoais são usados somente para a gestão da Unidade ${unit.unitName}, conforme a LGPD.`}</p>
               <p>Para corrigir dados, solicitar uma cópia ou pedir a eliminação do cadastro, fale com um líder da unidade. Todas as solicitações ficam registradas.</p>
               <p className="flex gap-4 pt-1">
                 <Link href="/privacidade" className="text-brand-light hover:underline">Política de privacidade</Link>

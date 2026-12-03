@@ -7,6 +7,7 @@ import {
 import type { Member } from '@alphas/types';
 import type { Cell, ReportColumn, ReportData, ReportType } from './report-types';
 import { REPORT_TYPES } from './report-types';
+import { unit } from '@/lib/unit';
 
 const fmt = (n: number | null | undefined, digits = 1) =>
   n == null ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: digits });
@@ -188,7 +189,7 @@ export async function buildReport(type: ReportType, ctx: Ctx): Promise<ReportDat
       const avgs = weekly.map((w) => w.average_score);
       return {
         ...base,
-        scopeLabel: 'Unidade Alphas (integrantes avaliados)',
+        scopeLabel: `Unidade ${unit.unitName} (integrantes avaliados)`,
         columns: [
           { key: 'date', label: 'Domingo' },
           { key: 'count', label: 'Avaliados', align: 'center' },

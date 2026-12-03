@@ -2,11 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { eraseMemberSchema, fieldErrors, memberSchema } from '@alphas/validation';
-import { STORAGE_BUCKETS, createMember, setMemberStatus, updateMember, ServiceError } from '@alphas/shared';
+import { createMember, setMemberStatus, updateMember, ServiceError } from '@alphas/shared';
 import { actionSession } from '@/lib/auth';
 import { getAdminClient } from '@/lib/supabase/admin';
 import { removeImage, uploadImage } from '@/lib/photos';
 import { fail, type ActionResult } from '@/lib/action-result';
+import { unit } from '@/lib/unit';
 
 function str(fd: FormData, key: string) {
   const v = fd.get(key);
@@ -50,12 +51,12 @@ export async function saveMemberAction(memberId: string | null, fd: FormData): P
     const photo = fd.get('photo');
     const removePhoto = str(fd, 'remove_photo') === '1';
     if (photo instanceof File && photo.size > 0) {
-      const path = await uploadImage(supabase, STORAGE_BUCKETS.memberPhotos, member.id, photo);
+      const path = await uploadImage(supabase, unit.buckets.memberPhotos, member.id, photo);
       await updateMember(supabase, member.id, { photo_path: path });
-      await removeImage(supabase, STORAGE_BUCKETS.memberPhotos, member.photo_path);
+      await removeImage(supabase, unit.buckets.memberPhotos, member.photo_path);
     } else if (removePhoto && member.photo_path) {
       await updateMember(supabase, member.id, { photo_path: null });
-      await removeImage(supabase, STORAGE_BUCKETS.memberPhotos, member.photo_path);
+      await removeImage(supabase, unit.buckets.memberPhotos, member.photo_path);
     }
     revalidatePath('/integrantes');
     revalidatePath(`/integrantes/${member.id}`);
@@ -97,7 +98,7 @@ export async function eraseMemberAction(memberId: string, input: { reason: strin
   const { data, error } = await auth.session.supabase.rpc('erase_member', { p_member_id: memberId, p_reason: parsed.data.reason });
   if (error) return fail(error.message);
   const result = data as { profile_ids: string[]; photo_path: string | null };
-  await removeImage(auth.session.supabase, STORAGE_BUCKETS.memberPhotos, result.photo_path);
+  await removeImage(auth.session.supabase, unit.buckets.memberPhotos, result.photo_path);
   if (result.profile_ids.length) {
     const admin = getAdminClient();
     for (const id of result.profile_ids) await admin.auth.admin.deleteUser(id);

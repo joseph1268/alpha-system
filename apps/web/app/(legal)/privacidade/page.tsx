@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CLUB_NAME } from '@alphas/shared';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Política de privacidade' };
 
@@ -7,14 +8,13 @@ export default function PrivacyPage() {
   return (
     <>
       <h1>Política de privacidade</h1>
-      <p className="text-sm text-mist">ALPHAS SYSTEM · Unidade Alphas · {CLUB_NAME}</p>
+      <p className="text-sm text-mist">{`${unit.appName} · Unidade ${unit.unitName} · `}{CLUB_NAME}</p>
       <p>
-        Esta política explica como o ALPHAS SYSTEM trata dados pessoais dos integrantes da Unidade Alphas, em conformidade com a Lei Geral de Proteção de Dados
-        (Lei nº 13.709/2018 — LGPD). Como a maioria dos integrantes é criança ou adolescente, o tratamento observa o melhor interesse do menor (art. 14 da LGPD).
+        {`Esta política explica como o ${unit.appName} trata dados pessoais dos integrantes da Unidade ${unit.unitName}, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Como a maioria dos integrantes é criança ou adolescente, o tratamento observa o melhor interesse do menor (art. 14 da LGPD).`}
       </p>
 
       <h2>Quem é o controlador</h2>
-      <p>O {CLUB_NAME}, por meio da liderança da Unidade Alphas, é responsável pelas decisões sobre o tratamento dos dados neste sistema.</p>
+      <p>O {CLUB_NAME}{`, por meio da liderança da Unidade ${unit.unitName}, é responsável pelas decisões sobre o tratamento dos dados neste sistema.`}</p>
 
       <h2>Quais dados tratamos</h2>
       <ul>

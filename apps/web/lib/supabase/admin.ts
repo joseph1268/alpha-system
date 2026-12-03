@@ -2,6 +2,7 @@ import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@alphas/types';
 import { publicEnv } from '@/lib/env';
+import { unit } from '@/lib/unit';
 
 /**
  * Cliente ADMINISTRATIVO (service_role) — SOMENTE no servidor.
@@ -16,6 +17,7 @@ export function getAdminClient() {
   }
   return createClient<Database>(publicEnv.supabaseUrl, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    db: { schema: unit.schema as 'public' },
   });
 }
 

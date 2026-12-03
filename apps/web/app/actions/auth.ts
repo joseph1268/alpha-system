@@ -7,6 +7,7 @@ import { getServerClient } from '@/lib/supabase/server';
 import { getAdminClient, isAdminConfigured } from '@/lib/supabase/admin';
 import { publicEnv } from '@/lib/env';
 import { fail, type ActionResult } from '@/lib/action-result';
+import { unit } from '@/lib/unit';
 
 function safeNext(next: string | undefined | null): string {
   return next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
@@ -26,7 +27,7 @@ export async function signInAction(input: { identifier: string; password: string
   const { data: profile } = await supabase.from('profiles').select('active, must_change_password').eq('id', data.user.id).maybeSingle();
   if (!profile || !profile.active) {
     await supabase.auth.signOut();
-    return fail('Esta conta está desativada. Procure um líder da unidade.');
+    return fail(`Esta conta não pertence à Unidade ${unit.unitName} ou está desativada. Procure a liderança da unidade.`);
   }
   return { ok: true, data: { redirectTo: profile.must_change_password ? '/primeiro-acesso' : safeNext(input.next) } };
 }

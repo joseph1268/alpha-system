@@ -1,5 +1,5 @@
 import { WolfLogo } from '@/components/brand/wolf-logo';
-import { MOTTO } from '@alphas/shared';
+import { unit } from '@/lib/unit';
 import type { ReportData } from '@/lib/report-types';
 import { cn } from '@/lib/utils';
 
@@ -10,7 +10,7 @@ export function ReportView({ data }: { data: ReportData }) {
       <header className="flex items-center gap-4 border-b border-metal/60 px-5 py-4">
         <WolfLogo className="size-12 shrink-0" />
         <div className="min-w-0 flex-1">
-          <p className="font-display text-sm font-semibold tracking-wide text-brand-light">ALPHAS SYSTEM · Unidade Alphas</p>
+          <p className="font-display text-sm font-semibold tracking-wide text-brand-light">{`${unit.appName} · Unidade ${unit.unitName}`}</p>
           <h2 className="font-display text-2xl font-bold leading-tight">{data.title}</h2>
           <p className="text-[13px] text-mist">{data.periodLabel} · {data.scopeLabel}</p>
         </div>
@@ -57,7 +57,7 @@ export function ReportView({ data }: { data: ReportData }) {
           {data.notes.map((n) => <p key={n}>{n}</p>)}
         </footer>
       )}
-      <p className="hidden px-5 pb-4 text-[11px] print:block">{MOTTO} · Clube de Desbravadores Esperança</p>
+      <p className="hidden px-5 pb-4 text-[11px] print:block">{unit.motto} · Clube de Desbravadores Esperança</p>
     </article>
   );
 }

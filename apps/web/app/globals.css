@@ -41,6 +41,19 @@
   color-scheme: dark;
 }
 
+/* Unidade Leoas: mesmo esqueleto, ouro mais quente e carvão com subtom vinho */
+:root[data-unit='leoas'] {
+  --color-graphite: #16100f;
+  --color-graphite-2: #1f1615;
+  --color-metal: #3d2a27;
+  --color-metal-light: #5e4440;
+  --color-brand: #c9952b;
+  --color-brand-hover: #daa83a;
+  --color-brand-light: #e8b954;
+  --color-ice: #efeae4;
+  --color-mist: #ad9f98;
+}
+
 html,
 body {
   background: var(--color-abyss);

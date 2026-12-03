@@ -1,17 +1,18 @@
 import 'server-only';
-import { STORAGE_BUCKETS, signedUrls, type AlphasClient } from '@alphas/shared';
+import { signedUrls, type AlphasClient } from '@alphas/shared';
+import { unit } from '@/lib/unit';
 
 /** URLs assinadas (1 h) para fotos de integrantes — bucket privado. */
 export function memberPhotoUrls(client: AlphasClient, paths: ReadonlyArray<string | null | undefined>) {
-  return signedUrls(client, STORAGE_BUCKETS.memberPhotos, paths);
+  return signedUrls(client, unit.buckets.memberPhotos, paths);
 }
 
 export function announcementImageUrls(client: AlphasClient, paths: ReadonlyArray<string | null | undefined>) {
-  return signedUrls(client, STORAGE_BUCKETS.announcementImages, paths);
+  return signedUrls(client, unit.buckets.announcementImages, paths);
 }
 
 export function achievementImageUrls(client: AlphasClient, paths: ReadonlyArray<string | null | undefined>) {
-  return signedUrls(client, STORAGE_BUCKETS.achievementImages, paths);
+  return signedUrls(client, unit.buckets.achievementImages, paths);
 }
 
 const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/svg+xml': 'svg' };

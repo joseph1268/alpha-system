@@ -8,6 +8,7 @@ import { Panel } from '@/components/ui/panel';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/states';
 import { AnnouncementEditor, AnnouncementItemActions } from './announcement-editor';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Mural' };
 
@@ -19,7 +20,7 @@ export default async function MuralPage() {
   return (
     <>
       <PageHeader
-        title="Mural da alcateia"
+        title={unit.copy.muralTitle}
         description="Avisos, comunicados, fotos e lembretes da liderança."
         actions={isLeader && <AnnouncementEditor />}
       />

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { CLUB_NAME, MOTTO } from '@alphas/shared';
+import { CLUB_NAME } from '@alphas/shared';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Termos de uso' };
 
@@ -7,8 +8,8 @@ export default function TermsPage() {
   return (
     <>
       <h1>Termos de uso</h1>
-      <p className="text-sm text-mist">ALPHAS SYSTEM · Unidade Alphas · {CLUB_NAME}</p>
-      <p>O ALPHAS SYSTEM é o sistema interno de gestão da Unidade Alphas. Ao acessá-lo, você concorda com estes termos.</p>
+      <p className="text-sm text-mist">{`${unit.appName} · Unidade ${unit.unitName} · `}{CLUB_NAME}</p>
+      <p>{`O ${unit.appName} é o sistema interno de gestão da Unidade ${unit.unitName}. Ao acessá-lo, você concorda com estes termos.`}</p>
 
       <h2>Acesso</h2>
       <ul>
@@ -37,7 +38,7 @@ export default function TermsPage() {
       <h2>Privacidade</h2>
       <p>O tratamento de dados pessoais segue a nossa Política de privacidade.</p>
 
-      <p className="mt-6 font-display text-lg tracking-wide text-brand-light">{MOTTO}</p>
+      <p className="mt-6 font-display text-lg tracking-wide text-brand-light">{unit.motto}</p>
       <p className="text-[13px] text-mist">Este texto é um modelo inicial e deve ser revisado pela direção do clube antes do uso em produção.</p>
     </>
   );

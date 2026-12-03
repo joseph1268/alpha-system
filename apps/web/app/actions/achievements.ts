@@ -2,11 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { achievementSchema, fieldErrors, grantAchievementSchema } from '@alphas/validation';
-import { STORAGE_BUCKETS, ServiceError, createAchievement, grantAchievement, revokeAchievement, updateAchievement } from '@alphas/shared';
+import { ServiceError, createAchievement, grantAchievement, revokeAchievement, updateAchievement } from '@alphas/shared';
 import type { Json } from '@alphas/types';
 import { actionSession } from '@/lib/auth';
 import { fail, type ActionResult } from '@/lib/action-result';
 import { removeImage, uploadImage } from '@/lib/photos';
+import { unit } from '@/lib/unit';
 
 function revalidate() {
   revalidatePath('/conquistas');
@@ -41,12 +42,12 @@ export async function saveAchievementAction(id: string | null, fd: FormData): Pr
   const currentPath = (fd.get('current_image') as string) || null;
   try {
     let image_path: string | null | undefined;
-    if (file instanceof File && file.size > 0) image_path = await uploadImage(supabase, STORAGE_BUCKETS.achievementImages, 'badges', file, true);
+    if (file instanceof File && file.size > 0) image_path = await uploadImage(supabase, unit.buckets.achievementImages, 'badges', file, true);
     else if (fd.get('remove_image') === 'on') image_path = null;
     if (id) {
       const { key: _k, ...patch } = data;
       await updateAchievement(supabase, id, { ...patch, rule_params, ...(image_path !== undefined ? { image_path } : {}) });
-      if (image_path !== undefined && currentPath) await removeImage(supabase, STORAGE_BUCKETS.achievementImages, currentPath);
+      if (image_path !== undefined && currentPath) await removeImage(supabase, unit.buckets.achievementImages, currentPath);
     } else {
       await createAchievement(supabase, { ...data, rule_params, image_path: image_path ?? null });
     }

@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/states';
 import { Table, Td, Th, Tr } from '@/components/ui/table';
 import { cn, formatPoints } from '@/lib/utils';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Integrantes' };
 
@@ -75,7 +76,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
           <EmptyState
             icon={<Users />}
             title={q ? 'Nenhum integrante encontrado' : 'Nenhum integrante cadastrado'}
-            description={q ? 'Tente outro nome ou altere o filtro de situação.' : 'Cadastre o primeiro integrante da alcateia.'}
+            description={q ? 'Tente outro nome ou altere o filtro de situação.' : `Cadastre o primeiro integrante ${unit.copy.groupOf}.`}
             action={!q && <Button asChild><Link href="/integrantes/novo"><Plus />Cadastrar integrante</Link></Button>}
           />
         ) : (

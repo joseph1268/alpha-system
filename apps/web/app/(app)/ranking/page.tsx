@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/ui/states';
 import { PeriodFilter } from '@/components/period-filter';
 import { Evolution, RankingTable } from '@/components/ranking-table';
 import { cn, formatPoints } from '@/lib/utils';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Ranking' };
 
@@ -26,7 +27,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Ranking Alphas" description={`${period.label}. Competição saudável: cada um contra a sua melhor versão.`} />
+      <PageHeader title={`Ranking ${unit.unitName}`} description={`${period.label}. Competição saudável: cada um contra a sua melhor versão.`} />
       <div className="mb-6">
         <PeriodFilter param={param} start={period.start} end={period.end} showComplete onlyComplete={onlyComplete} />
       </div>

@@ -12,6 +12,7 @@ import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/field'
 import { ErrorNote } from '@/components/ui/states';
 import { ACHIEVEMENT_ICONS, AchievementBadge } from '@/components/achievement-badge';
 import { grantAchievementAction, revokeAchievementAction, saveAchievementAction } from '@/app/actions/achievements';
+import { unit } from '@/lib/unit';
 
 export function AchievementEditor({ achievement: a, categories }: { achievement?: Achievement; categories: Array<{ key: string; name: string }> }) {
   const router = useRouter();
@@ -56,7 +57,7 @@ export function AchievementEditor({ achievement: a, categories }: { achievement?
             <p className="text-[12.5px] text-mist">Prévia da insígnia. Uma imagem enviada substitui o ícone.</p>
           </div>
           <Field label="Nome" htmlFor="ach-name" required error={errors.name}><Input id="ach-name" name="name" defaultValue={a?.name} /></Field>
-          <Field label="Identificador" htmlFor="ach-key" required error={errors.key} hint={a ? 'Não pode ser alterado.' : 'Ex.: lobo_explorador'}>
+          <Field label="Identificador" htmlFor="ach-key" required error={errors.key} hint={a ? 'Não pode ser alterado.' : `Ex.: ${unit.copy.achievementKeyExample}`}>
             <Input id="ach-key" name="key" defaultValue={a?.key} readOnly={!!a} />
           </Field>
           <Field label="Descrição" htmlFor="ach-desc" required error={errors.description} className="sm:col-span-2"><Textarea id="ach-desc" name="description" defaultValue={a?.description} rows={2} /></Field>

@@ -8,6 +8,7 @@ import { actionSession } from '@/lib/auth';
 import { getAdminClient, isAdminConfigured } from '@/lib/supabase/admin';
 import { publicEnv } from '@/lib/env';
 import { fail, type ActionResult } from '@/lib/action-result';
+import { unit } from '@/lib/unit';
 
 const cryptoRandom = () => randomInt(0, 1_000_000) / 1_000_000;
 
@@ -46,7 +47,7 @@ export async function createMemberAccessAction(input: { memberId: string; userna
     password,
     email_confirm: true,
     app_metadata: { role: 'member', member_id: member.id, username, must_change_password: true },
-    user_metadata: { full_name: member.full_name },
+    user_metadata: { full_name: member.full_name, unit: unit.key },
   });
   if (error) return fail(/already/i.test(error.message) ? 'Nome de usuário já utilizado.' : 'Não foi possível criar o acesso.');
   revalidatePath(`/integrantes/${member.id}`);
@@ -66,7 +67,7 @@ export async function createLeaderAction(input: { full_name: string; email: stri
     email,
     email_confirm: true,
     app_metadata: { role: 'leader' },
-    user_metadata: { full_name: parsed.data.full_name },
+    user_metadata: { full_name: parsed.data.full_name, unit: unit.key },
   });
   if (error || !created.user) return fail(/already/i.test(error?.message ?? '') ? 'Já existe uma conta com este e-mail.' : 'Não foi possível criar o líder.');
 

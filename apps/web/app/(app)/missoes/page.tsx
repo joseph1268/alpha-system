@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/states';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Missões' };
 
@@ -29,7 +30,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <PageHeader
-        title="Missões Alphas"
+        title={`Missões ${unit.unitName}`}
         description={isLeader ? 'Desafios individuais e coletivos. Missões cumpridas podem render conquistas.' : 'Seus desafios. Cumpra no prazo e conquiste novas insígnias.'}
         actions={isLeader && <Button asChild><Link href="/missoes/nova"><Plus />Nova missão</Link></Button>}
       />
@@ -43,7 +44,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
       </nav>
       {missions.length === 0 ? (
         <Panel>
-          <EmptyState icon={<Target />} title="Nenhuma missão aqui" description={status === 'active' ? (isLeader ? 'Crie a primeira missão da alcateia.' : 'Quando os líderes lançarem missões, elas aparecem aqui.') : undefined}
+          <EmptyState icon={<Target />} title="Nenhuma missão aqui" description={status === 'active' ? (isLeader ? `Crie a primeira missão ${unit.copy.groupOf}.` : 'Quando os líderes lançarem missões, elas aparecem aqui.') : undefined}
             action={isLeader && status === 'active' && <Button asChild><Link href="/missoes/nova"><Plus />Nova missão</Link></Button>} />
         </Panel>
       ) : (

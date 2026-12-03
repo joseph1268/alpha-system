@@ -21,6 +21,7 @@ import { PeriodFilter } from '@/components/period-filter';
 import { RankingTable } from '@/components/ranking-table';
 import { MemberDevelopment } from '@/components/member-development';
 import { formatPoints, formatSigned } from '@/lib/utils';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
@@ -79,7 +80,7 @@ async function LeaderDashboard({ session, sp }: { session: SessionContext; sp: S
   return (
     <>
       <PageHeader
-        title="Painel da alcateia"
+        title={unit.copy.dashboardTitle}
         description={`Domingo de referência: ${formatDateBR(sunday)}. Dados atualizados a partir das avaliações finalizadas.`}
         actions={
           <>

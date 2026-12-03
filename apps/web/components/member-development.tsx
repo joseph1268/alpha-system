@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ClipboardList, Lightbulb, MessageSquareQuote, Sparkles } from 'lucide-react';
 import type { EvaluationCategory, EvaluationWithItems } from '@alphas/types';
 import {
-  MAX_WEEKLY_SCORE, MOTIVATIONAL_MESSAGES, PERFORMANCE_LABELS, buildMemberDashboard, formatDateBR, formatShortDate,
+  MAX_WEEKLY_SCORE, PERFORMANCE_LABELS, buildMemberDashboard, formatDateBR, formatShortDate,
   monthKeyLabel, performanceLevel,
 } from '@alphas/shared';
 import { Panel, PanelBody, PanelHeader } from '@/components/ui/panel';
@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { CategoryBars, ColumnChart, EvolutionChart } from '@/components/charts';
 import { formatPoints, formatSigned } from '@/lib/utils';
+import { unit } from '@/lib/unit';
 
 function scoreTone(score: number | null): 'success' | 'warning' | 'danger' | 'neutral' {
   if (score === 40) return 'success';
@@ -74,7 +75,7 @@ export function MemberDevelopment({
       {isOwnView && level && (
         <p className="flex items-center gap-2 rounded-[var(--radius-panel)] border border-brand/30 bg-brand/10 px-4 py-3 text-sm">
           <Sparkles className="size-4 shrink-0 text-brand-light" aria-hidden />
-          {MOTIVATIONAL_MESSAGES[level]}
+          {unit.copy.motivational[level]}
         </p>
       )}
 

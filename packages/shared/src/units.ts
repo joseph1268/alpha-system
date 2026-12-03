@@ -37,6 +37,9 @@ export interface UnitProfile {
     dashboardTitle: string;
     agendaTitle: string;
     muralTitle: string;
+    /** Complemento "da alcateia" / "da unidade" em frases curtas. */
+    groupOf: string;
+    achievementKeyExample: string;
     motivational: Record<PerformanceLevel, string>;
   };
   assets: { crest: string; mark: string; reportLogo: string; icon: string; appleIcon: string };
@@ -61,6 +64,8 @@ export const UNITS: Record<UnitKey, UnitProfile> = {
       dashboardTitle: 'Painel da alcateia',
       agendaTitle: 'Agenda da alcateia',
       muralTitle: 'Mural da alcateia',
+      groupOf: 'da alcateia',
+      achievementKeyExample: 'lobo_explorador',
       motivational: {
         excelente: 'Desempenho de verdadeiro Alpha! Continue liderando pelo exemplo.',
         muito_bom: 'Muito bem! Você está entre os que fortalecem a alcateia.',
@@ -99,6 +104,8 @@ export const UNITS: Record<UnitKey, UnitProfile> = {
       dashboardTitle: 'Painel das Leoas',
       agendaTitle: 'Agenda das Leoas',
       muralTitle: 'Mural das Leoas',
+      groupOf: 'da unidade',
+      achievementKeyExample: 'leoa_exploradora',
       motivational: {
         excelente: 'Desempenho de verdadeira Leoa! Continue liderando pelo exemplo.',
         muito_bom: 'Muito bem! Você está entre as que fortalecem a unidade.',

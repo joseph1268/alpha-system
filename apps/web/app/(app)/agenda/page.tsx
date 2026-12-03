@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/states';
 import { cn } from '@/lib/utils';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = { title: 'Agenda' };
 
@@ -64,7 +65,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageHeader
-        title="Agenda da alcateia"
+        title={unit.copy.agendaTitle}
         description="Reuniões, classes, acampamentos e todas as ações da unidade."
         actions={isLeader && <Button asChild><Link href="/agenda/novo"><Plus />Novo evento</Link></Button>}
       />

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { FileSpreadsheet, FileText, Printer } from 'lucide-react';
-import { MOTTO } from '@alphas/shared';
+import { unit } from '@/lib/unit';
 import { Button } from '@/components/ui/button';
 import type { ReportData } from '@/lib/report-types';
 
@@ -12,7 +12,7 @@ const ABYSS: [number, number, number] = [8, 11, 16];
 
 async function logoDataUrl(): Promise<string | null> {
   try {
-    const blob = await (await fetch('/brand/logo-report.png')).blob();
+    const blob = await (await fetch(unit.assets.reportLogo)).blob();
     return await new Promise((resolve) => {
       const r = new FileReader();
       r.onload = () => resolve(r.result as string);
@@ -49,11 +49,11 @@ export function ReportExport({ data }: { data: ReportData }) {
       doc.setTextColor(241, 245, 249);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(15);
-      doc.text('ALPHAS SYSTEM', 34, 11);
+      doc.text(unit.appName, 34, 11);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(154, 167, 184);
-      doc.text('Unidade Alphas · Clube de Desbravadores Esperança', 34, 17);
+      doc.text(`Unidade ${unit.unitName} · Clube de Desbravadores Esperança`, 34, 17);
       doc.text(`Gerado em ${data.generatedAt}`, W - 10, 11, { align: 'right' });
       doc.setTextColor(20, 20, 20);
       doc.setFont('helvetica', 'bold');
@@ -83,7 +83,7 @@ export function ReportExport({ data }: { data: ReportData }) {
           const H = doc.internal.pageSize.getHeight();
           doc.setFontSize(8);
           doc.setTextColor(120, 120, 120);
-          doc.text(MOTTO, 10, H - 7);
+          doc.text(unit.motto, 10, H - 7);
           doc.text(`Página ${doc.getNumberOfPages()}`, W - 10, H - 7, { align: 'right' });
         },
       });
@@ -108,7 +108,7 @@ export function ReportExport({ data }: { data: ReportData }) {
     try {
       const ExcelJS = (await import('exceljs')).default;
       const wb = new ExcelJS.Workbook();
-      wb.creator = 'ALPHAS SYSTEM';
+      wb.creator = unit.appName;
       wb.created = new Date();
       const ws = wb.addWorksheet(data.title.slice(0, 31), { views: [{ state: 'frozen', ySplit: 6 }] });
       const n = data.columns.length;
@@ -118,7 +118,7 @@ export function ReportExport({ data }: { data: ReportData }) {
         ws.addImage(id, { tl: { col: 0, row: 0 }, ext: { width: 48, height: 48 } });
       }
       ws.mergeCells(1, 2, 1, Math.max(n, 2));
-      ws.getCell(1, 2).value = 'ALPHAS SYSTEM · Unidade Alphas';
+      ws.getCell(1, 2).value = `${unit.appName} · Unidade ${unit.unitName}`;
       ws.getCell(1, 2).font = { bold: true, size: 14, color: { argb: 'FF2475B8' } };
       ws.mergeCells(2, 2, 2, Math.max(n, 2));
       ws.getCell(2, 2).value = data.title;
@@ -159,7 +159,7 @@ export function ReportExport({ data }: { data: ReportData }) {
         ws.getCell(notesRow + i, 1).value = note;
         ws.getCell(notesRow + i, 1).font = { size: 9, italic: true, color: { argb: 'FF666666' } };
       });
-      ws.getCell(notesRow + data.notes.length + 1, 1).value = MOTTO;
+      ws.getCell(notesRow + data.notes.length + 1, 1).value = unit.motto;
       ws.getCell(notesRow + data.notes.length + 1, 1).font = { size: 9, bold: true, color: { argb: 'FF2475B8' } };
 
       const buf = await wb.xlsx.writeBuffer();

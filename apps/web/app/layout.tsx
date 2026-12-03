@@ -5,29 +5,31 @@ import '@fontsource/barlow-condensed/500.css';
 import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/700.css';
 import './globals.css';
+import { unit } from '@/lib/unit';
 
 export const metadata: Metadata = {
-  title: { default: 'ALPHAS SYSTEM', template: '%s · ALPHAS SYSTEM' },
-  description: 'Gestão da Unidade Alphas — Clube de Desbravadores Esperança.',
+  title: { default: unit.appName, template: `%s · ${unit.appName}` },
+  description: `Gestão da Unidade ${unit.unitName} — Clube de Desbravadores Esperança.`,
+  icons: { icon: unit.assets.icon, apple: unit.assets.appleIcon },
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#070605',
+  themeColor: unit.palette.abyss,
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" data-unit={unit.key}>
       <body className="min-h-dvh">
         {children}
         <Toaster
           theme="dark"
           position="top-center"
           toastOptions={{
-            style: { background: '#14120E', border: '1px solid #3A3329', color: '#EEECE7' },
+            style: { background: unit.palette.graphite, border: `1px solid ${unit.palette.metal}`, color: unit.palette.ice },
           }}
         />
       </body>
