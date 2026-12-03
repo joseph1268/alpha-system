@@ -38,7 +38,7 @@ export function ErrorNote({ children }: { children: React.ReactNode }) {
 
 export function InfoNote({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('rounded-[var(--radius-control)] border border-steel/40 bg-steel/10 px-3 py-2 text-sm text-ice/90', className)}>
+    <div className={cn('rounded-[var(--radius-control)] border border-brand/40 bg-brand/10 px-3 py-2 text-sm text-ice/90', className)}>
       {children}
     </div>
   );

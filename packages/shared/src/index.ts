@@ -5,4 +5,3 @@ export * from './stats';
 export * from './labels';
 export * from './auth';
 export * from './services';
-export * from './brand';

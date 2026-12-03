@@ -48,7 +48,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <nav className="mb-6 flex gap-1 overflow-x-auto border-b border-metal/60" aria-label="Seções">
           {tabs.map((t) => (
             <Link key={t.key} href={`/configuracoes?aba=${t.key}`} aria-current={tab === t.key ? 'page' : undefined}
-              className={cn('-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[13.5px]', tab === t.key ? 'border-sky text-ice' : 'border-transparent text-mist hover:text-ice')}>
+              className={cn('-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[13.5px]', tab === t.key ? 'border-brand-light text-ice' : 'border-transparent text-mist hover:text-ice')}>
               <t.icon className="size-4" aria-hidden />{t.label}
             </Link>
           ))}
@@ -80,8 +80,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               <p>Seus dados pessoais são usados somente para a gestão da Unidade Alphas, conforme a LGPD.</p>
               <p>Para corrigir dados, solicitar uma cópia ou pedir a eliminação do cadastro, fale com um líder da unidade. Todas as solicitações ficam registradas.</p>
               <p className="flex gap-4 pt-1">
-                <Link href="/privacidade" className="text-sky hover:underline">Política de privacidade</Link>
-                <Link href="/termos" className="text-sky hover:underline">Termos de uso</Link>
+                <Link href="/privacidade" className="text-brand-light hover:underline">Política de privacidade</Link>
+                <Link href="/termos" className="text-brand-light hover:underline">Termos de uso</Link>
               </p>
             </PanelBody>
           </Panel>
@@ -178,7 +178,7 @@ async function UsersTab({ supabase, selfId }: { supabase: Supa; selfId: string }
                     <Badge tone={p.active ? 'success' : 'neutral'}>{p.active ? 'Ativo' : 'Desativado'}</Badge>
                     {p.must_change_password && <Badge tone="warning">Senha temporária</Badge>}
                   </Td>
-                  <Td className="text-right">{p.member_id && <Link href={`/integrantes/${p.member_id}`} className="text-[13px] text-sky hover:underline">Gerenciar</Link>}</Td>
+                  <Td className="text-right">{p.member_id && <Link href={`/integrantes/${p.member_id}`} className="text-[13px] text-brand-light hover:underline">Gerenciar</Link>}</Td>
                 </Tr>
               ))}
             </tbody>
@@ -258,9 +258,9 @@ async function AuditTab({ supabase, page }: { supabase: Supa; page: number }) {
       </div>
       {pages > 1 && (
         <div className="flex items-center justify-between border-t border-metal/60 px-5 py-3 text-[13px]">
-          {page > 1 ? <Link className="text-sky" href={`/configuracoes?aba=auditoria&pagina=${page - 1}`}>Mais recentes</Link> : <span />}
+          {page > 1 ? <Link className="text-brand-light" href={`/configuracoes?aba=auditoria&pagina=${page - 1}`}>Mais recentes</Link> : <span />}
           <span className="text-mist tabular">Página {page} de {pages}</span>
-          {page < pages ? <Link className="text-sky" href={`/configuracoes?aba=auditoria&pagina=${page + 1}`}>Mais antigos</Link> : <span />}
+          {page < pages ? <Link className="text-brand-light" href={`/configuracoes?aba=auditoria&pagina=${page + 1}`}>Mais antigos</Link> : <span />}
         </div>
       )}
     </Panel>

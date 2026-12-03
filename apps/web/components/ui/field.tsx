@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const control =
-  'w-full rounded-[var(--radius-control)] border border-metal bg-abyss/60 px-3 text-sm text-ice placeholder:text-mist/60 transition-colors hover:border-metal-light focus:border-sky focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-sky/25 disabled:opacity-50 aria-[invalid=true]:border-danger';
+  'w-full rounded-[var(--radius-control)] border border-metal bg-abyss/60 px-3 text-sm text-ice placeholder:text-mist/60 transition-colors hover:border-metal-light focus:border-brand-light focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-brand-light/25 disabled:opacity-50 aria-[invalid=true]:border-danger';
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => <input ref={ref} className={cn(control, 'h-10', className)} {...props} />,
@@ -47,7 +47,7 @@ export function Field({ label, htmlFor, error, hint, required, className, childr
     <div className={cn('flex flex-col gap-1.5', className)}>
       <Label htmlFor={htmlFor}>
         {label}
-        {required && <span className="ml-0.5 text-sky" aria-hidden>*</span>}
+        {required && <span className="ml-0.5 text-brand-light" aria-hidden>*</span>}
       </Label>
       {children}
       {error ? (
@@ -60,5 +60,5 @@ export function Field({ label, htmlFor, error, hint, required, className, childr
 }
 
 export function Checkbox({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input type="checkbox" className={cn('size-4 cursor-pointer rounded border-metal accent-steel', className)} {...props} />;
+  return <input type="checkbox" className={cn('size-4 cursor-pointer rounded border-metal accent-brand', className)} {...props} />;
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#080B10',
+  themeColor: '#070605',
   width: 'device-width',
   initialScale: 1,
 };
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           theme="dark"
           position="top-center"
           toastOptions={{
-            style: { background: '#151B24', border: '1px solid #303B49', color: '#F1F5F9' },
+            style: { background: '#14120E', border: '1px solid #3A3329', color: '#EEECE7' },
           }}
         />
       </body>

@@ -64,7 +64,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
                 key={f.key}
                 href={`/integrantes?situacao=${f.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
                 aria-current={status === f.key ? 'true' : undefined}
-                className={cn('rounded px-3 py-1.5 text-[13px]', status === f.key ? 'bg-steel text-white' : 'text-mist hover:text-ice')}
+                className={cn('rounded px-3 py-1.5 text-[13px]', status === f.key ? 'bg-brand text-abyss font-semibold' : 'text-mist hover:text-ice')}
               >
                 {f.label}
               </Link>
@@ -97,7 +97,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
                 return (
                   <Tr key={m.id}>
                     <Td>
-                      <Link href={`/integrantes/${m.id}`} className="flex items-center gap-3 hover:text-sky">
+                      <Link href={`/integrantes/${m.id}`} className="flex items-center gap-3 hover:text-brand-light">
                         <Avatar name={m.full_name} src={m.photo_path ? photos[m.photo_path] : null} />
                         <span className="font-medium">{m.full_name}</span>
                       </Link>

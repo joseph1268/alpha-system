@@ -28,7 +28,7 @@ export default async function MuralPage() {
       ) : (
         <div className="mx-auto flex max-w-3xl flex-col gap-4">
           {posts.map((p) => (
-            <Panel key={p.id} className={p.pinned ? 'border-sky/40' : undefined}>
+            <Panel key={p.id} className={p.pinned ? 'border-brand-light/40' : undefined}>
               <article id={p.id} className="scroll-mt-24 p-5">
                 <header className="mb-2 flex flex-wrap items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">

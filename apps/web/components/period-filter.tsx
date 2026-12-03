@@ -49,7 +49,7 @@ export function PeriodFilter({
             type="button"
             onClick={() => set({ periodo: t.key, ...(t.key === 'personalizado' ? { inicio: start, fim: end } : {}) })}
             aria-pressed={param === t.key}
-            className={cn('rounded px-3 py-1.5 text-[13px] cursor-pointer', param === t.key ? 'bg-steel text-white' : 'text-mist hover:text-ice')}
+            className={cn('rounded px-3 py-1.5 text-[13px] cursor-pointer', param === t.key ? 'bg-brand text-abyss font-semibold' : 'text-mist hover:text-ice')}
           >
             {t.label}
           </button>

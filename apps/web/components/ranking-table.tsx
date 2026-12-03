@@ -40,12 +40,12 @@ export function RankingTable({ rows, photos, linkProfiles, compact }: { rows: Ra
         {rows.map((r) => {
           const medal = MEDAL[r.position as 1 | 2 | 3];
           const name = linkProfiles ? (
-            <Link href={`/integrantes/${r.member_id}`} className="font-medium hover:text-sky">{r.full_name}</Link>
+            <Link href={`/integrantes/${r.member_id}`} className="font-medium hover:text-brand-light">{r.full_name}</Link>
           ) : (
             <span className="font-medium">{r.full_name}</span>
           );
           return (
-            <Tr key={r.member_id} className={cn(r.is_self && 'bg-steel/10')}>
+            <Tr key={r.member_id} className={cn(r.is_self && 'bg-brand/10')}>
               <Td>
                 <span className="inline-flex items-center gap-1.5 font-display text-lg font-bold tabular">
                   {medal && <Medal className={cn('size-4', medal.color)} aria-label={`Medalha de ${medal.label}`} />}
@@ -57,7 +57,7 @@ export function RankingTable({ rows, photos, linkProfiles, compact }: { rows: Ra
                   <Avatar name={r.full_name} src={r.photo_path ? photos[r.photo_path] : null} ring={medal?.ring} />
                   <span>
                     {name}
-                    {r.is_self && <span className="ml-2 text-[12px] text-sky">você</span>}
+                    {r.is_self && <span className="ml-2 text-[12px] text-brand-light">você</span>}
                   </span>
                 </span>
               </Td>

@@ -32,7 +32,7 @@ export default function TabsLayout() {
         headerTintColor: colors.ice,
         headerTitleStyle: { fontFamily: fonts.displaySemi, fontSize: 20 },
         tabBarStyle: { backgroundColor: colors.graphite, borderTopColor: colors.metal },
-        tabBarActiveTintColor: colors.sky,
+        tabBarActiveTintColor: colors.brandLight,
         tabBarInactiveTintColor: colors.mist,
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 },
         headerShadowVisible: false,

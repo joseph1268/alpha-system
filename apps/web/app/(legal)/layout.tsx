@@ -8,8 +8,8 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
           <Link href="/login"><Wordmark /></Link>
           <nav className="flex gap-4 text-[13px] text-mist">
-            <Link href="/privacidade" className="hover:text-sky">Privacidade</Link>
-            <Link href="/termos" className="hover:text-sky">Termos</Link>
+            <Link href="/privacidade" className="hover:text-brand-light">Privacidade</Link>
+            <Link href="/termos" className="hover:text-brand-light">Termos</Link>
           </nav>
         </div>
       </header>

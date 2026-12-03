@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { MOTTO, CLUB_NAME } from '@alphas/shared';
+import { CLUB_NAME } from '@alphas/shared';
 import { useAuth } from '@/lib/auth';
 import { env, isConfigured } from '@/lib/env';
-import { colors, fonts } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 import { Button, Notice, T } from '@/components/ui';
 import { Field, inputStyle } from '@/components/form';
-import { Wolf } from '@/components/wolf';
+import { Crest } from '@/components/wolf';
 
 export default function Login() {
   const { signIn } = useAuth();
@@ -30,10 +30,7 @@ export default function Login() {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: colors.abyss }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 24 }} keyboardShouldPersistTaps="handled">
         <View style={{ alignItems: 'center', gap: 6 }}>
-          <Wolf size={120} />
-          <T style={{ fontFamily: fonts.display, fontSize: 44, letterSpacing: 6, lineHeight: 46 }}>ALPHAS</T>
-          <T style={{ fontFamily: fonts.displaySemi, fontSize: 16, letterSpacing: 9, color: colors.sky, marginTop: -6 }}>SYSTEM</T>
-          <T style={{ fontFamily: fonts.displaySemi, fontSize: 15, letterSpacing: 1.2, textAlign: 'center', marginTop: 12, color: colors.ice }}>{MOTTO}</T>
+          <Crest size={280} />
           <T variant="small">{CLUB_NAME} · Unidade Alphas</T>
         </View>
 

@@ -23,7 +23,7 @@ export default function More() {
         {items.map(({ href, label, Icon }, i) => (
           <Pressable key={label} onPress={() => router.push(href)} accessibilityRole="button"
             style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderTopWidth: i ? 1 : 0, borderTopColor: colors.metal }}>
-            <Icon color={colors.sky} size={20} />
+            <Icon color={colors.brandLight} size={20} />
             <T style={{ flex: 1 }}>{label}</T>
             <ChevronRight color={colors.mist} size={18} />
           </Pressable>

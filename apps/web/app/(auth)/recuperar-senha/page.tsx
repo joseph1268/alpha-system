@@ -22,9 +22,9 @@ export default function ForgotPasswordPage() {
       </InfoNote>
       {sent ? (
         <div className="mt-6 flex flex-col items-center gap-3 text-center">
-          <MailCheck className="size-10 text-sky" aria-hidden />
+          <MailCheck className="size-10 text-brand-light" aria-hidden />
           <p className="text-sm">{sent}</p>
-          <Link href="/login" className="text-sm text-sky hover:underline">Voltar para o login</Link>
+          <Link href="/login" className="text-sm text-brand-light hover:underline">Voltar para o login</Link>
         </div>
       ) : (
         <form
@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
             <Input id="email" name="email" type="email" autoComplete="email" required />
           </Field>
           <Button type="submit" loading={pending}>Enviar link</Button>
-          <Link href="/login" className="text-center text-sm text-mist hover:text-sky">Voltar para o login</Link>
+          <Link href="/login" className="text-center text-sm text-mist hover:text-brand-light">Voltar para o login</Link>
         </form>
       )}
     </>

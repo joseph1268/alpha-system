@@ -1,9 +1,24 @@
-import { SvgXml } from 'react-native-svg';
-import { WOLF_SVG } from '@alphas/shared';
+import { Image } from 'react-native';
+import { colors } from '@/lib/theme';
 
-// Filtros SVG têm suporte irregular no React Native: removemos o brilho dos olhos.
-const XML = WOLF_SVG.replace(/<defs>.*?<\/defs>/s, '').replace(' filter="url(#aw-glow)"', '');
-
+/** Marca compacta: rosto do lobo do brasão, com filete dourado. */
 export function Wolf({ size = 96 }: { size?: number }) {
-  return <SvgXml xml={XML} width={size} height={size} accessibilityLabel="Lobo alfa — ALPHAS SYSTEM" />;
+  return (
+    <Image
+      source={require('../assets/brand/lobo.png')}
+      style={{ width: size, height: size, borderRadius: size * 0.22, borderWidth: 1, borderColor: colors.brand }}
+      accessibilityLabel="Lobo da Unidade Alphas"
+    />
+  );
+}
+
+/** Brasão completo da unidade. */
+export function Crest({ size = 280 }: { size?: number }) {
+  return (
+    <Image
+      source={require('../assets/brand/brasao.png')}
+      style={{ width: size, height: size }}
+      accessibilityLabel="Brasão da Unidade Alphas: lobo sobre montanhas, com o lema Coragem, Fé, União e Serviço"
+    />
+  );
 }

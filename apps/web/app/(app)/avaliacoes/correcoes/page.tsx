@@ -38,7 +38,7 @@ export default async function CorrectionsPage() {
                 <li key={c.id} className="flex flex-wrap items-start gap-4 px-5 py-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link href={`/avaliacoes/minhas/${c.evaluation_id}`} className="font-medium hover:text-sky">
+                      <Link href={`/avaliacoes/minhas/${c.evaluation_id}`} className="font-medium hover:text-brand-light">
                         {ev?.members?.full_name ?? 'Integrante'} · {ev ? formatDateBR(ev.sunday_date) : ''}
                       </Link>
                       <Badge tone={c.status === 'approved' ? 'success' : c.status === 'pending' ? 'warning' : 'neutral'}>{CORRECTION_STATUS_LABELS[c.status]}</Badge>

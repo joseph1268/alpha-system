@@ -21,7 +21,7 @@ export function AchievementEditor({ achievement: a, categories }: { achievement?
   const [error, setError] = useState<string | null>(null);
   const [rule, setRule] = useState<string>(a?.rule ?? 'manual');
   const [icon, setIcon] = useState(a?.icon ?? 'award');
-  const [color, setColor] = useState(a?.color ?? '#60A5FA');
+  const [color, setColor] = useState(a?.color ?? '#F0C24C');
   const params = (a?.rule_params ?? {}) as { category_key?: string; streak?: number };
 
   return (

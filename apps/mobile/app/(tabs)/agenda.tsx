@@ -28,7 +28,7 @@ export default function Agenda() {
         <View key={day} style={{ gap: 8 }}>
           <T variant="heading" style={{ textTransform: 'capitalize' }}>{formatLongDate(day)}</T>
           {list.map((e) => (
-            <Card key={e.id} accent={e.event_categories?.color ?? colors.steel} onPress={() => router.push(`/evento/${e.id}`)}>
+            <Card key={e.id} accent={e.event_categories?.color ?? colors.brand} onPress={() => router.push(`/evento/${e.id}`)}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
                 <T variant="label" style={{ flex: 1, textDecorationLine: e.status === 'cancelled' ? 'line-through' : 'none' }}>{e.title}</T>
                 {e.status !== 'scheduled' && <Badge tone={e.status === 'completed' ? 'success' : 'danger'} label={EVENT_STATUS_LABELS[e.status]} />}

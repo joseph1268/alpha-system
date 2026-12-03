@@ -24,7 +24,7 @@ function UpcomingEvents({ events }: { events: Awaited<ReturnType<typeof listEven
     <>
       <SectionTitle title="Próximos compromissos" />
       {events.length === 0 ? <Card><T variant="muted">Nenhum evento agendado.</T></Card> : events.map((e) => (
-        <Card key={e.id} accent={e.event_categories?.color ?? colors.steel} onPress={() => router.push(`/evento/${e.id}`)}>
+        <Card key={e.id} accent={e.event_categories?.color ?? colors.brand} onPress={() => router.push(`/evento/${e.id}`)}>
           <T variant="label">{e.title}</T>
           <T variant="small">{formatShortDate(e.event_date)} · {formatTime(e.start_time)} · {e.location}</T>
         </Card>
@@ -139,7 +139,7 @@ function LeaderHome() {
             <Pressable key={m.id} onPress={() => router.push(`/lancar/${m.id}?domingo=${data.sunday}`)} accessibilityRole="button"
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderTopWidth: i ? 1 : 0, borderTopColor: colors.metal }}>
               <T variant="label">{m.full_name}</T>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><T variant="small" style={{ color: colors.sky }}>Avaliar</T><ChevronRight color={colors.sky} size={16} /></View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><T variant="small" style={{ color: colors.brandLight }}>Avaliar</T><ChevronRight color={colors.brandLight} size={16} /></View>
             </Pressable>
           ))}
         </Card>

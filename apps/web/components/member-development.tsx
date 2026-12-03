@@ -72,8 +72,8 @@ export function MemberDevelopment({
       </StatStrip>
 
       {isOwnView && level && (
-        <p className="flex items-center gap-2 rounded-[var(--radius-panel)] border border-steel/30 bg-steel/10 px-4 py-3 text-sm">
-          <Sparkles className="size-4 shrink-0 text-sky" aria-hidden />
+        <p className="flex items-center gap-2 rounded-[var(--radius-panel)] border border-brand/30 bg-brand/10 px-4 py-3 text-sm">
+          <Sparkles className="size-4 shrink-0 text-brand-light" aria-hidden />
           {MOTIVATIONAL_MESSAGES[level]}
         </p>
       )}
@@ -138,7 +138,7 @@ export function MemberDevelopment({
             title={isOwnView ? 'Meu desenvolvimento' : 'Feedback dos líderes'}
             icon={<MessageSquareQuote />}
             description={`Comentários da avaliação de ${formatDateBR(latest.sunday_date)}.`}
-            action={<Link href={`/avaliacoes/minhas/${latest.id}`} className="text-sm text-sky hover:underline">Ver avaliação</Link>}
+            action={<Link href={`/avaliacoes/minhas/${latest.id}`} className="text-sm text-brand-light hover:underline">Ver avaliação</Link>}
           />
           <ul className="divide-y divide-metal/50">
             {[...latest.items]

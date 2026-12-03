@@ -23,7 +23,7 @@ export default function NotificationsScreen() {
           {data.items.map((n, i) => (
             <Pressable key={n.id} accessibilityRole="button" onPress={async () => { if (!n.read_at) { await markNotificationRead(supabase, n.id); await reload(); } }}
               style={{ flexDirection: 'row', gap: 10, padding: 14, borderTopWidth: i ? 1 : 0, borderTopColor: colors.metal }}>
-              <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: n.read_at ? 'transparent' : colors.sky }} />
+              <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 6, backgroundColor: n.read_at ? 'transparent' : colors.brandLight }} />
               <View style={{ flex: 1, gap: 2 }}>
                 <T variant="label" style={{ color: n.read_at ? colors.mist : colors.ice }}>{n.title}</T>
                 {n.body ? <T variant="small">{n.body}</T> : null}

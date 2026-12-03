@@ -37,11 +37,11 @@ export function AppShell({ isLeader, memberId, userName, unread, children }: She
             aria-current={active ? 'page' : undefined}
             className={cn(
               'group relative flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2.5 text-[14px] transition-colors',
-              active ? 'bg-steel/15 text-ice' : 'text-mist hover:bg-metal/30 hover:text-ice',
+              active ? 'bg-brand/15 text-ice' : 'text-mist hover:bg-metal/30 hover:text-ice',
             )}
           >
-            {active && <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-sky" aria-hidden />}
-            <Icon className={cn('size-[18px]', active ? 'text-sky' : 'text-mist group-hover:text-ice')} aria-hidden />
+            {active && <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-brand-light" aria-hidden />}
+            <Icon className={cn('size-[18px]', active ? 'text-brand-light' : 'text-mist group-hover:text-ice')} aria-hidden />
             {label}
           </Link>
         );
@@ -54,7 +54,7 @@ export function AppShell({ isLeader, memberId, userName, unread, children }: She
       <p className="truncate text-sm font-medium">{userName}</p>
       <p className="text-[12px] text-mist">{isLeader ? 'Líder da unidade' : 'Integrante'}</p>
       <form action="/auth/signout" method="post" className="mt-3">
-        <button type="submit" className="flex items-center gap-2 text-[13px] text-mist hover:text-sky">
+        <button type="submit" className="flex items-center gap-2 text-[13px] text-mist hover:text-brand-light">
           <LogOut className="size-4" aria-hidden />
           Sair
         </button>
@@ -110,7 +110,7 @@ function BellLink({ unread }: { unread: number }) {
     <Link href="/notificacoes" className="relative rounded p-2 text-mist hover:text-ice" aria-label={unread ? `Notificações: ${unread} não lidas` : 'Notificações'}>
       <Bell className="size-5" />
       {unread > 0 && (
-        <span className="absolute right-0.5 top-0.5 min-w-[18px] rounded-full bg-sky px-1 text-center text-[10.5px] font-semibold leading-[18px] text-abyss tabular">
+        <span className="absolute right-0.5 top-0.5 min-w-[18px] rounded-full bg-brand-light px-1 text-center text-[10.5px] font-semibold leading-[18px] text-abyss tabular">
           {unread > 99 ? '99+' : unread}
         </span>
       )}

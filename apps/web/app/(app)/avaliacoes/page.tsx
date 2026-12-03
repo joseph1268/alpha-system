@@ -85,7 +85,7 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
                 <li key={m.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
                   <Avatar name={m.full_name} src={m.photo_path ? photos[m.photo_path] : null} />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/integrantes/${m.id}`} className="block truncate font-medium hover:text-sky">{m.full_name}</Link>
+                    <Link href={`/integrantes/${m.id}`} className="block truncate font-medium hover:text-brand-light">{m.full_name}</Link>
                     {ev?.status === 'finalized' ? (
                       <div className="mt-1 flex items-center gap-2">
                         <Progress value={ev.total_score} max={320} className="max-w-[160px]" />

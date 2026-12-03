@@ -31,7 +31,7 @@ export function ReportTypePicker({ current }: { current: string }) {
           onClick={() => set({ tipo: r.key, periodo: null })}
           className={cn(
             'cursor-pointer rounded-[var(--radius-control)] border px-3 py-1.5 text-[13px]',
-            current === r.key ? 'border-sky bg-steel/20 text-ice' : 'border-metal text-mist hover:border-metal-light hover:text-ice',
+            current === r.key ? 'border-brand-light bg-brand/20 text-ice' : 'border-metal text-mist hover:border-metal-light hover:text-ice',
           )}
         >
           {r.label}
@@ -62,7 +62,7 @@ export function MemberPicker({ members, selected, single }: { members: Array<{ i
               <li key={m.id}>
                 <label className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm hover:bg-graphite-2">
                   {single ? (
-                    <input type="radio" name="report-member" className="accent-sky" checked={sel.has(m.id)} onChange={() => setSel(new Set([m.id]))} />
+                    <input type="radio" name="report-member" className="accent-brand-light" checked={sel.has(m.id)} onChange={() => setSel(new Set([m.id]))} />
                   ) : (
                     <Checkbox checked={sel.has(m.id)} onChange={(e) => setSel((s) => { const n = new Set(s); if (e.target.checked) n.add(m.id); else n.delete(m.id); return n; })} />
                   )}

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Gráficos (Recharts) — série única em azul claro sobre superfície grafite.
+ * Gráficos (Recharts) — série única em ouro sobre superfície carvão.
  * Referências (média da unidade) usam cinza tracejado + legenda.
  * Grade e eixos recessivos; tooltip em todas as marcas.
  */
@@ -9,16 +9,16 @@ import {
   Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 
-const SKY = '#60A5FA';
-const REF = '#7d8a9c';
-const GRID = '#303B49';
-const AXIS = '#9AA7B8';
+const SKY = '#F0C24C';
+const REF = '#8f877a';
+const GRID = '#3A3329';
+const AXIS = '#A59D90';
 
 const tooltipStyle = {
-  contentStyle: { background: '#151B24', border: '1px solid #303B49', borderRadius: 8, fontSize: 13, color: '#F1F5F9' },
-  labelStyle: { color: '#9AA7B8', marginBottom: 2 },
-  itemStyle: { color: '#F1F5F9' },
-  cursor: { stroke: '#4a5768', strokeWidth: 1 },
+  contentStyle: { background: '#14120E', border: '1px solid #3A3329', borderRadius: 8, fontSize: 13, color: '#EEECE7' },
+  labelStyle: { color: '#A59D90', marginBottom: 2 },
+  itemStyle: { color: '#EEECE7' },
+  cursor: { stroke: '#5C5346', strokeWidth: 1 },
 };
 
 export interface EvolutionPoint {
@@ -88,7 +88,7 @@ export function CategoryBars({ data, max = 40, height, labelWidth = 124 }: { dat
           <YAxis type="category" dataKey="name" width={labelWidth} tick={{ fill: '#F1F5F9', fontSize: 12.5 }} tickLine={false} axisLine={false} />
           <Tooltip
             {...tooltipStyle}
-            cursor={{ fill: 'rgba(96,165,250,0.06)' }}
+            cursor={{ fill: 'rgba(240,194,76,0.07)' }}
             formatter={(_v, _n, item) => {
               const v = (item?.payload as { value: number | null })?.value;
               return [v == null ? 'sem dados' : `${v.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} de ${max}`, 'Média'];
@@ -120,7 +120,7 @@ export function ColumnChart({ data, max = 320, valueName = 'Média', height = 22
           <CartesianGrid stroke={GRID} strokeOpacity={0.6} vertical={false} />
           <XAxis dataKey="label" tick={{ fill: AXIS, fontSize: 12 }} tickLine={false} axisLine={{ stroke: GRID }} />
           <YAxis domain={[0, max]} tick={{ fill: AXIS, fontSize: 12 }} tickLine={false} axisLine={false} width={48} />
-          <Tooltip {...tooltipStyle} cursor={{ fill: 'rgba(96,165,250,0.06)' }} formatter={(v) => [Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 1 }), valueName]} />
+          <Tooltip {...tooltipStyle} cursor={{ fill: 'rgba(240,194,76,0.07)' }} formatter={(v) => [Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 1 }), valueName]} />
           <Bar dataKey="value" name={valueName} fill={SKY} radius={[4, 4, 0, 0]} isAnimationActive={false} maxBarSize={44} />
         </BarChart>
       </ResponsiveContainer>

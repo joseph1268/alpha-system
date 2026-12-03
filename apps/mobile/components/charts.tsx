@@ -9,7 +9,7 @@ export function Columns({ data, max, height = 140 }: { data: Array<{ label: stri
         {data.map((d, i) => (
           <View key={i} style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end', height: '100%' }}>
             <Text style={{ color: colors.ice, fontSize: 10.5, fontFamily: fonts.medium, marginBottom: 2 }}>{d.value == null ? '–' : Math.round(d.value)}</Text>
-            <View style={{ width: '70%', maxWidth: 28, height: `${d.value == null ? 0 : Math.max(2, (d.value / max) * 82)}%`, backgroundColor: colors.sky, borderTopLeftRadius: 4, borderTopRightRadius: 4 }} />
+            <View style={{ width: '70%', maxWidth: 28, height: `${d.value == null ? 0 : Math.max(2, (d.value / max) * 82)}%`, backgroundColor: colors.brandLight, borderTopLeftRadius: 4, borderTopRightRadius: 4 }} />
           </View>
         ))}
       </View>
@@ -31,7 +31,7 @@ export function CategoryBars({ data, max = 40 }: { data: Array<{ name: string; v
             <Text style={{ color: colors.ice, fontFamily: fonts.medium, fontSize: 13 }}>{d.value == null ? '—' : d.value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}</Text>
           </View>
           <View style={{ height: 8, backgroundColor: colors.metal, borderRadius: 4, overflow: 'hidden' }}>
-            <View style={{ height: '100%', width: `${d.value == null ? 0 : (d.value / max) * 100}%`, backgroundColor: colors.sky, opacity: d.value != null && d.value < max / 2 ? 0.55 : 1, borderRadius: 4 }} />
+            <View style={{ height: '100%', width: `${d.value == null ? 0 : (d.value / max) * 100}%`, backgroundColor: colors.brandLight, opacity: d.value != null && d.value < max / 2 ? 0.55 : 1, borderRadius: 4 }} />
           </View>
         </View>
       ))}

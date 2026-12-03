@@ -22,7 +22,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const [attendance, members] = isLeader
     ? await Promise.all([getEventAttendance(supabase, id), listMembers(supabase, { status: 'active' })])
     : [[], []];
-  const color = event.event_categories?.color ?? '#2475B8';
+  const color = event.event_categories?.color ?? '#D4A21C';
 
   const details: Array<[string, string]> = [
     ['Descrição', event.description],
@@ -88,7 +88,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 function Info({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="flex items-start gap-2.5">
-      <span className="mt-0.5 text-sky [&_svg]:size-4" aria-hidden>{icon}</span>
+      <span className="mt-0.5 text-brand-light [&_svg]:size-4" aria-hidden>{icon}</span>
       <div>
         <dt className="text-[12px] text-mist">{label}</dt>
         <dd className="first-letter:uppercase">{value}</dd>

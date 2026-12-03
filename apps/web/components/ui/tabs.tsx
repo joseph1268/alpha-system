@@ -18,7 +18,7 @@ export function TabsTrigger({ className, ...props }: T.TabsTriggerProps) {
   return (
     <T.Trigger
       className={cn(
-        '-mb-px whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm text-mist transition-colors hover:text-ice data-[state=active]:border-sky data-[state=active]:text-ice cursor-pointer',
+        '-mb-px whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-sm text-mist transition-colors hover:text-ice data-[state=active]:border-brand-light data-[state=active]:text-ice cursor-pointer',
         className,
       )}
       {...props}

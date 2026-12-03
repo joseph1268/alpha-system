@@ -25,7 +25,7 @@ export default function EventDetail() {
     <Screen>
       <Stack.Screen options={{ title: e.title }} />
       {e.status === 'cancelled' && <Notice tone="danger">{`Evento cancelado. Motivo: ${e.cancel_reason ?? '—'}`}</Notice>}
-      <Card accent={e.event_categories?.color ?? colors.steel}>
+      <Card accent={e.event_categories?.color ?? colors.brand}>
         <T variant="title">{e.title}</T>
         <View style={{ flexDirection: 'row', gap: 6 }}>
           <Badge label={e.event_categories?.name ?? ''} />

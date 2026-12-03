@@ -9,12 +9,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-steel text-white hover:bg-steel-hover shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]',
+        primary: 'bg-brand text-abyss font-semibold hover:bg-brand-hover shadow-[inset_0_1px_0_rgba(255,240,200,0.35)]',
         secondary: 'bg-graphite-2 text-ice border border-metal hover:border-metal-light hover:bg-metal/40',
         ghost: 'text-mist hover:text-ice hover:bg-metal/40',
         danger: 'bg-danger/90 text-white hover:bg-danger',
-        outline: 'border border-sky/40 text-sky hover:bg-sky/10',
-        link: 'text-sky underline-offset-4 hover:underline px-0 h-auto',
+        outline: 'border border-brand-light/40 text-brand-light hover:bg-brand-light/10',
+        link: 'text-brand-light underline-offset-4 hover:underline px-0 h-auto',
       },
       size: {
         sm: 'h-8 px-3 text-[13px]',

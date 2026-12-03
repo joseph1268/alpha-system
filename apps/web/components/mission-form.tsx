@@ -95,8 +95,8 @@ export function MissionForm({
             <legend className="mb-2 text-[13px] font-medium text-ice/90">Tipo</legend>
             <div className="flex gap-2">
               {(['individual', 'collective'] as const).map((t) => (
-                <label key={t} className="flex cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-metal px-3 py-2 text-sm has-[:checked]:border-sky has-[:checked]:bg-steel/15">
-                  <input type="radio" name="mission_type" value={t} checked={type === t} onChange={() => setType(t)} className="accent-sky" disabled={!!mission} />
+                <label key={t} className="flex cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-metal px-3 py-2 text-sm has-[:checked]:border-brand-light has-[:checked]:bg-brand/15">
+                  <input type="radio" name="mission_type" value={t} checked={type === t} onChange={() => setType(t)} className="accent-brand-light" disabled={!!mission} />
                   {t === 'individual' ? 'Individual' : 'Coletiva (toda a unidade)'}
                 </label>
               ))}

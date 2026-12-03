@@ -31,7 +31,7 @@ export default async function NotificationsPage() {
               <li key={n.id}>
                 <NotificationLink id={n.id} href={n.link} unread={!n.read_at}>
                   <div className="flex items-start gap-3">
-                    <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? 'bg-transparent' : 'bg-sky'}`} aria-hidden />
+                    <span className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? 'bg-transparent' : 'bg-brand-light'}`} aria-hidden />
                     <div className="min-w-0 flex-1">
                       <p className={n.read_at ? 'text-sm text-ice/80' : 'text-sm font-semibold'}>{n.title}{!n.read_at && <span className="sr-only"> (não lida)</span>}</p>
                       {n.body && <p className="mt-0.5 text-[13px] text-mist">{n.body}</p>}

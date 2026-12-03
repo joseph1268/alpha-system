@@ -1,21 +1,22 @@
 @import 'tailwindcss';
 
 /* ALPHAS SYSTEM — tokens de design
-   Paleta institucional: preto profundo, grafite, cinza metálico, azul aço,
-   azul claro e branco gelo. Tema escuro (noite na floresta). */
+   Identidade da Unidade Alphas: o brasão do lobo. Preto de breu, carvão,
+   bronze escuro nas bordas, prata envelhecida no texto e ouro nos olhos do
+   lobo como único acento. Tema escuro (noite na serra). */
 @theme {
-  --color-abyss: #080b10;
-  --color-graphite: #151b24;
-  --color-graphite-2: #1b2330;
-  --color-metal: #303b49;
-  --color-metal-light: #4a5768;
-  --color-steel: #2475b8;
-  --color-steel-hover: #2b86d1;
-  --color-sky: #60a5fa;
-  --color-ice: #f1f5f9;
-  --color-mist: #9aa7b8;
+  --color-abyss: #070605;
+  --color-graphite: #14120e;
+  --color-graphite-2: #1c1914;
+  --color-metal: #3a3329;
+  --color-metal-light: #5c5346;
+  --color-brand: #d4a21c;
+  --color-brand-hover: #e6b632;
+  --color-brand-light: #f0c24c;
+  --color-ice: #eeece7;
+  --color-mist: #a59d90;
 
-  --color-gold: #e9b949;
+  --color-gold: #f2c94c;
   --color-silver: #c3ccd8;
   --color-bronze: #c98a52;
   --color-success: #3fb27f;
@@ -50,14 +51,22 @@ body {
 
 /* Foco sempre visível para navegação por teclado */
 :focus-visible {
-  outline: 2px solid var(--color-sky);
+  outline: 2px solid var(--color-brand-light);
   outline-offset: 2px;
 }
 
 /* Curvas de nível (mapa topográfico) — assinatura visual discreta */
 .topo-bg {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M-20 420c80-40 120-120 210-130s150 60 240 40 120-90 190-110'/%3E%3Cpath d='M-20 450c90-40 130-110 220-118s150 70 236 52 130-84 184-100'/%3E%3Cpath d='M-20 480c96-36 140-98 230-104s150 78 232 62 136-76 178-90'/%3E%3Cpath d='M-20 360c70-46 104-140 196-152s156 46 248 22 108-104 196-128'/%3E%3Cpath d='M-20 330c62-52 96-152 188-166s160 36 254 10 100-114 198-140'/%3E%3Cpath d='M-20 300c54-58 88-164 180-180s166 28 260-2 92-122 200-152'/%3E%3Cpath d='M260 210c30-30 80-34 104-6s6 70-36 74-98-38-68-68z'/%3E%3Cpath d='M282 214c20-18 54-20 68-2s2 44-24 46-62-24-44-44z'/%3E%3Cpath d='M-20 520c104-30 150-84 240-88s152 86 228 74 140-66 172-78'/%3E%3Cpath d='M-20 560c110-24 160-70 250-72s154 92 224 84 142-56 166-66'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23D4A21C' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 420c80-40 120-120 210-130s150 60 240 40 120-90 190-110'/%3E%3Cpath d='M-20 450c90-40 130-110 220-118s150 70 236 52 130-84 184-100'/%3E%3Cpath d='M-20 480c96-36 140-98 230-104s150 78 232 62 136-76 178-90'/%3E%3Cpath d='M-20 360c70-46 104-140 196-152s156 46 248 22 108-104 196-128'/%3E%3Cpath d='M-20 330c62-52 96-152 188-166s160 36 254 10 100-114 198-140'/%3E%3Cpath d='M-20 300c54-58 88-164 180-180s166 28 260-2 92-122 200-152'/%3E%3Cpath d='M260 210c30-30 80-34 104-6s6 70-36 74-98-38-68-68z'/%3E%3Cpath d='M282 214c20-18 54-20 68-2s2 44-24 46-62-24-44-44z'/%3E%3Cpath d='M-20 520c104-30 150-84 240-88s152 86 228 74 140-66 172-78'/%3E%3Cpath d='M-20 560c110-24 160-70 250-72s154 92 224 84 142-56 166-66'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 600px 600px;
+}
+
+/* Brasão: bordas esfumadas para fundir o quadro preto da arte com o cenário */
+.crest-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
 }
 
 .font-display {

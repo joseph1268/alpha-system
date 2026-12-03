@@ -72,7 +72,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
         <nav className="flex max-w-full overflow-x-auto rounded-[var(--radius-control)] border border-metal p-0.5" aria-label="Visualização">
           {VIEWS.map((v) => (
             <Link key={v.key} href={link({ ver: v.key })} aria-current={view === v.key ? 'page' : undefined}
-              className={cn('shrink-0 rounded px-3 py-1.5 text-[13px]', view === v.key ? 'bg-steel text-white' : 'text-mist hover:text-ice')}>
+              className={cn('shrink-0 rounded px-3 py-1.5 text-[13px]', view === v.key ? 'bg-brand text-abyss font-semibold' : 'text-mist hover:text-ice')}>
               {v.label}
             </Link>
           ))}
@@ -98,14 +98,14 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
               const list = byDay.get(day) ?? [];
               return (
                 <div key={day} className={cn('min-h-[72px] border-b border-r border-metal/40 p-1 sm:min-h-[104px] sm:p-1.5 [&:nth-child(7n)]:border-r-0', !inMonth && 'bg-abyss/40')}>
-                  <p className={cn('mb-1 text-right text-[12px] tabular', day === today ? 'font-bold text-sky' : inMonth ? 'text-ice/80' : 'text-metal-light')}>
+                  <p className={cn('mb-1 text-right text-[12px] tabular', day === today ? 'font-bold text-brand-light' : inMonth ? 'text-ice/80' : 'text-metal-light')}>
                     {Number(day.slice(8))}
                   </p>
                   <div className="flex flex-col gap-0.5">
                     {list.slice(0, 3).map((e) => (
                       <Link key={e.id} href={`/agenda/${e.id}`} title={`${formatTime(e.start_time)} ${e.title}`}
                         className={cn('truncate rounded px-1 py-0.5 text-[11px] leading-tight hover:brightness-125', e.status === 'cancelled' && 'line-through opacity-60')}
-                        style={{ background: `${e.event_categories?.color ?? '#2475B8'}26`, borderLeft: `2px solid ${e.event_categories?.color ?? '#2475B8'}` }}>
+                        style={{ background: `${e.event_categories?.color ?? '#D4A21C'}26`, borderLeft: `2px solid ${e.event_categories?.color ?? '#D4A21C'}` }}>
                         <span className="hidden sm:inline">{formatTime(e.start_time)} </span>{e.title}
                       </Link>
                     ))}
@@ -121,7 +121,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
       {view === 'semana' && (
         <div className="grid gap-3 md:grid-cols-7">
           {grid[0]!.map((day, i) => (
-            <Panel key={day} className={cn('min-h-[120px] p-2', day === today && 'border-sky/60')}>
+            <Panel key={day} className={cn('min-h-[120px] p-2', day === today && 'border-brand-light/60')}>
               <p className="mb-2 text-[12px] text-mist">{WEEKDAY_SHORT[i]} <span className="font-display text-base font-semibold text-ice tabular">{day.slice(8)}</span></p>
               <div className="flex flex-col gap-1.5">
                 {(byDay.get(day) ?? []).map((e) => <EventCard key={e.id} e={e} compact />)}
@@ -153,7 +153,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
 }
 
 function EventCard({ e, compact }: { e: EventWithCategory; compact?: boolean }) {
-  const color = e.event_categories?.color ?? '#2475B8';
+  const color = e.event_categories?.color ?? '#D4A21C';
   return (
     <Link href={`/agenda/${e.id}`} className="block rounded-[var(--radius-control)] border border-metal/60 bg-graphite p-3 hover:border-metal-light"
       style={{ borderLeft: `3px solid ${color}` }}>

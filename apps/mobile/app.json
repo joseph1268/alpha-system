@@ -6,20 +6,20 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#080B10",
+    "backgroundColor": "#070605",
     "icon": "./assets/icon.png",
-    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#080B10" },
+    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#000000" },
     "ios": { "bundleIdentifier": "br.org.esperanca.alphas", "supportsTablet": true },
     "android": {
       "package": "br.org.esperanca.alphas",
-      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#080B10" }
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#000000" }
     },
     "web": { "bundler": "metro", "output": "single" },
     "plugins": [
       "expo-router",
       "expo-secure-store",
       "expo-font",
-      ["expo-notifications", { "color": "#2475B8" }]
+      ["expo-notifications", { "color": "#D4A21C" }]
     ],
     "experiments": { "typedRoutes": false }
   }

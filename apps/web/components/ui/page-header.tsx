@@ -17,7 +17,7 @@ export function PageHeader({
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         {back && (
-          <Link href={back.href} className="mb-2 inline-flex items-center gap-1 text-[13px] text-mist hover:text-sky">
+          <Link href={back.href} className="mb-2 inline-flex items-center gap-1 text-[13px] text-mist hover:text-brand-light">
             <ChevronLeft className="size-4" aria-hidden />
             {back.label}
           </Link>

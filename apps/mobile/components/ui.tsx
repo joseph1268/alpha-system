@@ -14,7 +14,7 @@ export function Screen({ children, refreshing, onRefresh, scroll = true, padded 
       {scroll ? (
         <ScrollView
           contentContainerStyle={{ flexGrow: 1 }}
-          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.sky} colors={[colors.sky]} /> : undefined}
+          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.brandLight} colors={[colors.brandLight]} /> : undefined}
         >
           {content}
         </ScrollView>
@@ -53,7 +53,7 @@ export function SectionTitle({ title, action }: { title: string; action?: ReactN
 export function Button({ title, onPress, variant = 'primary', loading, disabled, icon, style }: {
   title: string; onPress: () => void; variant?: 'primary' | 'secondary' | 'ghost' | 'danger'; loading?: boolean; disabled?: boolean; icon?: ReactNode; style?: StyleProp<ViewStyle>;
 }) {
-  const bg = variant === 'primary' ? colors.steel : variant === 'secondary' ? colors.graphite2 : variant === 'danger' ? colors.danger : 'transparent';
+  const bg = variant === 'primary' ? colors.brand : variant === 'secondary' ? colors.graphite2 : variant === 'danger' ? colors.danger : 'transparent';
   return (
     <Pressable
       onPress={onPress}
@@ -66,15 +66,15 @@ export function Button({ title, onPress, variant = 'primary', loading, disabled,
         style,
       ]}
     >
-      {loading ? <ActivityIndicator color={colors.ice} /> : icon}
-      <Text style={[styles.buttonText, variant === 'ghost' && { color: colors.sky }]}>{title}</Text>
+      {loading ? <ActivityIndicator color={variant === 'primary' ? colors.abyss : colors.ice} /> : icon}
+      <Text style={[styles.buttonText, variant === 'primary' && { color: colors.abyss }, variant === 'ghost' && { color: colors.brandLight }]}>{title}</Text>
     </Pressable>
   );
 }
 
 const TONES = {
-  neutral: { bg: 'rgba(48,59,73,0.6)', fg: colors.ice },
-  info: { bg: 'rgba(36,117,184,0.22)', fg: colors.sky },
+  neutral: { bg: 'rgba(58,51,41,0.6)', fg: colors.ice },
+  info: { bg: 'rgba(212,162,28,0.18)', fg: colors.brandLight },
   success: { bg: 'rgba(63,178,127,0.16)', fg: colors.success },
   warning: { bg: 'rgba(224,166,58,0.16)', fg: colors.warning },
   danger: { bg: 'rgba(229,96,91,0.16)', fg: colors.danger },
@@ -113,7 +113,7 @@ export function Empty({ title, description, action }: { title: string; descripti
 }
 
 export function Notice({ children, tone = 'info' }: { children: ReactNode; tone?: 'info' | 'danger' | 'warning' }) {
-  const c = tone === 'danger' ? colors.danger : tone === 'warning' ? colors.warning : colors.sky;
+  const c = tone === 'danger' ? colors.danger : tone === 'warning' ? colors.warning : colors.brandLight;
   return (
     <View accessibilityRole={tone === 'danger' ? 'alert' : undefined} style={{ borderWidth: 1, borderColor: c + '66', backgroundColor: c + '14', borderRadius: radius.control, padding: 12 }}>
       {typeof children === 'string' ? <Text style={{ color: tone === 'info' ? colors.ice : c, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19 }}>{children}</Text> : children}
@@ -122,13 +122,13 @@ export function Notice({ children, tone = 'info' }: { children: ReactNode; tone?
 }
 
 export function Loading() {
-  return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40 }}><ActivityIndicator color={colors.sky} size="large" /></View>;
+  return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40 }}><ActivityIndicator color={colors.brandLight} size="large" /></View>;
 }
 
 export function ProgressBar({ value, max }: { value: number; max: number }) {
   return (
     <View style={{ height: 6, backgroundColor: colors.metal, borderRadius: 3, overflow: 'hidden' }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max, now: value }}>
-      <View style={{ width: `${Math.min(100, (value / Math.max(max, 1)) * 100)}%`, height: '100%', backgroundColor: colors.sky, borderRadius: 3 }} />
+      <View style={{ width: `${Math.min(100, (value / Math.max(max, 1)) * 100)}%`, height: '100%', backgroundColor: colors.brandLight, borderRadius: 3 }} />
     </View>
   );
 }

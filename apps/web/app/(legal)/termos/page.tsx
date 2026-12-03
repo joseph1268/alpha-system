@@ -37,7 +37,7 @@ export default function TermsPage() {
       <h2>Privacidade</h2>
       <p>O tratamento de dados pessoais segue a nossa Política de privacidade.</p>
 
-      <p className="mt-6 font-display text-lg tracking-wide text-sky">{MOTTO}</p>
+      <p className="mt-6 font-display text-lg tracking-wide text-brand-light">{MOTTO}</p>
       <p className="text-[13px] text-mist">Este texto é um modelo inicial e deve ser revisado pela direção do clube antes do uso em produção.</p>
     </>
   );

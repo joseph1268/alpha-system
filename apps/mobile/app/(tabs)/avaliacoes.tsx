@@ -59,7 +59,7 @@ function LeaderRoster() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
         {sundays.map((d) => (
           <Pressable key={d} onPress={() => setSunday(d)} accessibilityRole="button" accessibilityState={{ selected: d === sunday }}
-            style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6, borderWidth: 1, borderColor: d === sunday ? colors.sky : colors.metal, backgroundColor: d === sunday ? 'rgba(36,117,184,0.2)' : 'transparent' }}>
+            style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6, borderWidth: 1, borderColor: d === sunday ? colors.brandLight : colors.metal, backgroundColor: d === sunday ? 'rgba(36,117,184,0.2)' : 'transparent' }}>
             <T variant="label">{formatDateBR(d).slice(0, 5)}</T>
           </Pressable>
         ))}

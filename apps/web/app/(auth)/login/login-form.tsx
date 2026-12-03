@@ -57,7 +57,7 @@ export function LoginForm({ next, linkError }: { next?: string; linkError?: bool
         {!pending && <LogIn />}
         Entrar
       </Button>
-      <Link href="/recuperar-senha" className="text-center text-sm text-sky hover:underline">
+      <Link href="/recuperar-senha" className="text-center text-sm text-brand-light hover:underline">
         Esqueci minha senha
       </Link>
     </form>

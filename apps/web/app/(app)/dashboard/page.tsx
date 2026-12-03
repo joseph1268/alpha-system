@@ -115,7 +115,7 @@ async function LeaderDashboard({ session, sp }: { session: SessionContext; sp: S
           </PanelBody>
         </Panel>
         <Panel>
-          <PanelHeader title="Agenda" icon={<CalendarClock />} action={<Link href="/agenda" className="text-sm text-sky hover:underline">Ver agenda</Link>}
+          <PanelHeader title="Agenda" icon={<CalendarClock />} action={<Link href="/agenda" className="text-sm text-brand-light hover:underline">Ver agenda</Link>}
             description={nextEvent ? `Próximo compromisso: ${nextEvent.title}` : undefined} />
           <PanelBody className="flex flex-col gap-1 p-3">
             {events.length === 0 ? <EmptyState title="Nenhum evento agendado" action={<Button asChild size="sm"><Link href="/agenda/novo">Criar evento</Link></Button>} className="py-6" />
@@ -147,7 +147,7 @@ async function LeaderDashboard({ session, sp }: { session: SessionContext; sp: S
       </div>
       <div className="mt-4 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Panel>
-          <PanelHeader title="Ranking" icon={<Trophy />} description={period.label} action={<Link href="/ranking" className="text-sm text-sky hover:underline">Ranking completo</Link>} />
+          <PanelHeader title="Ranking" icon={<Trophy />} description={period.label} action={<Link href="/ranking" className="text-sm text-brand-light hover:underline">Ranking completo</Link>} />
           {ranking.length ? <RankingTable rows={ranking.slice(0, 10)} photos={photos} linkProfiles compact />
             : <EmptyState title="Sem avaliações finalizadas no período" className="py-8" />}
         </Panel>
@@ -184,7 +184,7 @@ async function MemberDashboard({ session }: { session: SessionContext }) {
   return (
     <>
       <div className="mb-6 flex items-center gap-4">
-        <Avatar name={member?.full_name ?? profile.full_name} src={member?.photo_path ? photos[member.photo_path] : null} size="lg" ring="ring-2 ring-steel/60" />
+        <Avatar name={member?.full_name ?? profile.full_name} src={member?.photo_path ? photos[member.photo_path] : null} size="lg" ring="ring-2 ring-brand/60" />
         <div>
           <p className="text-sm text-mist">Bem-vindo de volta,</p>
           <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{member?.full_name ?? profile.full_name}</h1>
@@ -195,23 +195,23 @@ async function MemberDashboard({ session }: { session: SessionContext }) {
           unitWeekly={Object.fromEntries(unitWeekly.map((w) => [w.sunday_date, w.average_score]))} />
         <div className="flex flex-col gap-6">
           <Panel>
-            <PanelHeader title="Próximos compromissos" icon={<CalendarClock />} action={<Link href="/agenda" className="text-sm text-sky hover:underline">Agenda</Link>} />
+            <PanelHeader title="Próximos compromissos" icon={<CalendarClock />} action={<Link href="/agenda" className="text-sm text-brand-light hover:underline">Agenda</Link>} />
             <PanelBody className="flex flex-col gap-1 p-3">
               {events.length ? events.map((e) => <EventLine key={e.id} e={e} />) : <p className="p-2 text-sm text-mist">Nenhum evento agendado.</p>}
             </PanelBody>
           </Panel>
           <Panel>
-            <PanelHeader title="Minhas missões" icon={<Target />} action={<Link href="/missoes" className="text-sm text-sky hover:underline">Ver todas</Link>} />
+            <PanelHeader title="Minhas missões" icon={<Target />} action={<Link href="/missoes" className="text-sm text-brand-light hover:underline">Ver todas</Link>} />
             <PanelBody className="flex flex-col gap-2">
               {activeMissions.length ? activeMissions.map((m) => (
-                <Link key={m!.id} href={`/missoes/${m!.id}`} className="flex items-center justify-between gap-2 text-sm hover:text-sky">
+                <Link key={m!.id} href={`/missoes/${m!.id}`} className="flex items-center justify-between gap-2 text-sm hover:text-brand-light">
                   <span className="truncate">{m!.title}</span><span className="shrink-0 text-[12px] text-mist">até {formatShortDate(m!.due_date)}</span>
                 </Link>
               )) : <p className="text-sm text-mist">Nenhuma missão em andamento.</p>}
             </PanelBody>
           </Panel>
           <Panel>
-            <PanelHeader title="Conquistas" icon={<Award />} action={<Link href="/conquistas" className="text-sm text-sky hover:underline">Ver todas</Link>} />
+            <PanelHeader title="Conquistas" icon={<Award />} action={<Link href="/conquistas" className="text-sm text-brand-light hover:underline">Ver todas</Link>} />
             <PanelBody>
               {achievements.length ? (
                 <p className="text-sm"><Crown className="mr-1 inline size-4 text-gold" aria-hidden />{achievements.length} conquista(s). Última: <strong>{(achievements[0]!.achievements as { name: string } | null)?.name}</strong></p>
@@ -219,7 +219,7 @@ async function MemberDashboard({ session }: { session: SessionContext }) {
             </PanelBody>
           </Panel>
           <Panel>
-            <PanelHeader title="Mural" icon={<Megaphone />} action={<Link href="/mural" className="text-sm text-sky hover:underline">Ver mural</Link>} />
+            <PanelHeader title="Mural" icon={<Megaphone />} action={<Link href="/mural" className="text-sm text-brand-light hover:underline">Ver mural</Link>} />
             <PanelBody className="flex flex-col gap-3">
               {announcements.length ? announcements.map((a) => (
                 <div key={a.id}><p className="text-sm font-medium">{a.title}</p><p className="line-clamp-2 text-[13px] text-mist">{a.body}</p></div>

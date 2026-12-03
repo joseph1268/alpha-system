@@ -21,7 +21,7 @@ export function SundayPicker({ value, param = 'domingo' }: { value: string; para
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <CalendarDays className="size-4 text-sky" aria-hidden />
+      <CalendarDays className="size-4 text-brand-light" aria-hidden />
       <label htmlFor="sunday-select" className="sr-only">Domingo</label>
       <Select id="sunday-select" value={value} onChange={(e) => go(e.target.value)} className="w-auto min-w-[190px]">
         {options.map((d, i) => (

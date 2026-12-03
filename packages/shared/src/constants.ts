@@ -3,16 +3,16 @@
 export const APP_NAME = 'ALPHAS SYSTEM';
 export const CLUB_NAME = 'Clube de Desbravadores Esperança';
 export const UNIT_NAME = 'Alphas';
-export const MOTTO = 'UMA ALCATEIA. UM PROPÓSITO. UMA SÓ UNIDADE.';
+export const MOTTO = 'CORAGEM • FÉ • UNIÃO • SERVIÇO';
 export const TIME_ZONE = 'America/Sao_Paulo';
 
 export const BRAND_COLORS = {
-  black: '#080B10',
-  graphite: '#151B24',
-  metal: '#303B49',
-  steel: '#2475B8',
-  sky: '#60A5FA',
-  ice: '#F1F5F9',
+  black: '#070605',
+  graphite: '#14120E',
+  metal: '#3A3329',
+  brand: '#D4A21C',
+  brandLight: '#F0C24C',
+  ice: '#EEECE7',
 } as const;
 
 /** Notas permitidas em cada categoria. */

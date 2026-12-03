@@ -230,7 +230,7 @@ export const achievementSchema = z.object({
   description: z.string().trim().min(3, 'Informe a descrição.').max(500),
   criteria: z.string().trim().min(3, 'Informe o critério.').max(500),
   icon: z.string().trim().min(2).max(40).default('award'),
-  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Cor inválida.').default('#60A5FA'),
+  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Cor inválida.').default('#F0C24C'),
   rule: z.enum(['manual', 'perfect_week', 'category_streak', 'weekly_top', 'improvement_streak', 'mission_completion']),
   rule_category_key: z.string().optional(),
   rule_streak: z.coerce.number().int().min(1).max(52).optional(),

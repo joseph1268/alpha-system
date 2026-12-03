@@ -36,7 +36,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
       <nav className="mb-4 flex w-fit rounded-[var(--radius-control)] border border-metal p-0.5" aria-label="Filtrar missões">
         {FILTERS.map((f) => (
           <Link key={f.key} href={`/missoes?status=${f.key}`} aria-current={status === f.key ? 'page' : undefined}
-            className={cn('rounded px-3 py-1.5 text-[13px]', status === f.key ? 'bg-steel text-white' : 'text-mist hover:text-ice')}>
+            className={cn('rounded px-3 py-1.5 text-[13px]', status === f.key ? 'bg-brand text-abyss font-semibold' : 'text-mist hover:text-ice')}>
             {f.label}
           </Link>
         ))}
@@ -61,7 +61,7 @@ export default async function MissionsPage({ searchParams }: { searchParams: Pro
                   {overdue && <Badge tone="warning">Prazo encerrado</Badge>}
                   {mine && <Badge tone={mine.status === 'completed' ? 'success' : mine.status === 'not_completed' ? 'danger' : 'neutral'}>{ASSIGNMENT_STATUS_LABELS[mine.status]}</Badge>}
                 </div>
-                <h2 className="font-display text-xl font-semibold leading-tight group-hover:text-sky">{m.title}</h2>
+                <h2 className="font-display text-xl font-semibold leading-tight group-hover:text-brand-light">{m.title}</h2>
                 <p className="mt-1 line-clamp-2 text-sm text-mist">{m.description}</p>
                 <p className="mt-3 text-[12.5px] text-mist tabular">{formatDateBR(m.start_date)} → {formatDateBR(m.due_date)}{m.achievements && <> · Conquista: <span className="text-ice/90">{m.achievements.name}</span></>}</p>
                 {isLeader && total > 0 && (
