@@ -7,6 +7,7 @@ import {
   MAX_WEEKLY_SCORE,
   SCORE_OPTIONS,
 } from './constants';
+import { UNITS } from './units';
 
 export type ScoreValue = (typeof SCORE_OPTIONS)[number];
 
@@ -94,13 +95,8 @@ export const PERFORMANCE_LABELS: Record<PerformanceLevel, string> = {
   em_desenvolvimento: 'Em desenvolvimento',
 };
 
-/** Mensagens motivadoras (nunca constrangedoras), por faixa de desempenho. */
-export const MOTIVATIONAL_MESSAGES: Record<PerformanceLevel, string> = {
-  excelente: 'Desempenho de verdadeiro Alpha! Continue liderando pelo exemplo.',
-  muito_bom: 'Muito bem! Você está entre os que fortalecem a alcateia.',
-  bom: 'Bom caminho! Pequenos ajustes vão levar você ainda mais longe.',
-  em_desenvolvimento: 'Toda jornada começa com um passo. A alcateia caminha com você!',
-};
+/** Mensagens motivadoras (nunca constrangedoras), por faixa de desempenho. Padrão: Alphas. */
+export const MOTIVATIONAL_MESSAGES: Record<PerformanceLevel, string> = UNITS.alphas.copy.motivational;
 
 export interface EvaluationLike {
   id?: string;
