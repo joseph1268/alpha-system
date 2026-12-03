@@ -37,7 +37,7 @@ O `app_metadata` só pode ser alterado com a service_role, então o usuário nã
 | `evaluation_categories` | As 8 categorias da avaliação (nome, descrição, ordem, ativa) |
 | `score_levels` | Rótulos dos níveis 0/20/40 |
 | `evaluations` | Uma por integrante por domingo; `draft` ou `finalized`; `total_score` (máx. 320) e versão |
-| `evaluation_items` / `evaluation_comments` | Nota e comentário obrigatório por categoria |
+| `evaluation_items` / `evaluation_comments` | Nota por categoria e comentário opcional |
 | `evaluation_corrections` | Pedidos de correção (motivo, valores anteriores e novos, revisor) |
 | `events`, `event_categories`, `event_attendance` | Agenda e presença |
 | `missions`, `mission_assignments` | Missões (individuais ou coletivas) e cumprimento |
@@ -49,7 +49,7 @@ O `app_metadata` só pode ser alterado com a service_role, então o usuário nã
 ### Regras de integridade importantes
 
 - **Avaliação finalizada é imutável.** Um gatilho bloqueia `UPDATE/DELETE` direto em avaliações finalizadas e seus itens, inclusive pela service_role. A única alteração possível é a correção auditada (`request_evaluation_correction` / `review_evaluation_correction`), que exige motivo, incrementa a versão e grava os valores anteriores. O bloqueio é liberado só dentro dessas funções, por uma flag de transação (`alphas.allow_correction`).
-- **Finalizar exige as 8 categorias** com nota 0/20/40 e comentário de no mínimo `MIN_COMMENT_LENGTH` caracteres (validado no app e de novo em `save_evaluation`).
+- **Finalizar exige as 8 categorias** com nota 0/20/40 (validado no app e de novo em `save_evaluation`). O comentário é opcional (até 1000 caracteres).
 - **Conquistas automáticas** são concedidas por gatilho ao finalizar avaliações (ex.: nota máxima, sequências); não podem ser removidas manualmente.
 - **Ranking** (`get_ranking`) devolve apenas nome de exibição, foto e pontuação: nunca telefone, endereço ou responsáveis.
 

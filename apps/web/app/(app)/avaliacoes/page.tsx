@@ -49,7 +49,7 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
     <>
       <PageHeader
         title="Avaliação semanal"
-        description={`Apontamentos de ${formatLongDate(sunday)}. Oito categorias, 0, 20 ou 40 pontos, com comentário obrigatório.`}
+        description={`Apontamentos de ${formatLongDate(sunday)}. Oito categorias, 0, 20 ou 40 pontos, com comentário opcional.`}
         actions={
           <>
             <SundayPicker value={sunday} />

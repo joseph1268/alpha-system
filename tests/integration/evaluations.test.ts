@@ -1,4 +1,4 @@
-/** Avaliações semanais: cálculo, comentários obrigatórios, duplicidade, correções e conquistas. */
+/** Avaliações semanais: cálculo, comentários opcionais, duplicidade, correções e conquistas. */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { addDays, currentSunday } from '@alphas/shared';
 import { admin, categories, createLeader, createMember, fullItems, pastSundays, resetDatabase, type Client } from './helpers';
@@ -33,18 +33,25 @@ describe('regras básicas', () => {
     expect(ev!.total_score).toBe(60);
   });
 
-  it('impede finalizar sem pontuação ou comentário em todas as categorias', async () => {
+  it('impede finalizar sem pontuação em todas as categorias', async () => {
     const { member } = await createMember('Incompleto');
     const sunday = pastSundays(1)[0]!;
-    const items = fullItems(cats).map((i, k) => (k === 3 ? { ...i, comment: '' } : i));
-    const { error } = await leader.rpc('save_evaluation', { p_member_id: member.id, p_sunday: sunday, p_items: items, p_finalize: true });
-    expect(error?.message).toMatch(/Devoção pessoal/);
     const missingScore = fullItems(cats).slice(0, 7);
     const r2 = await leader.rpc('save_evaluation', { p_member_id: member.id, p_sunday: sunday, p_items: missingScore, p_finalize: true });
     expect(r2.error?.message).toMatch(/Mensalidade/);
     // nada foi finalizado
     const { data } = await admin.from('evaluations').select('status').eq('member_id', member.id);
     expect(data!.every((e) => e.status === 'draft')).toBe(true);
+  });
+
+  it('finaliza com nota em todas as categorias e sem comentários', async () => {
+    const { member } = await createMember('Sem comentário');
+    const sunday = pastSundays(1)[0]!;
+    const items = fullItems(cats, 20).map((i, k) => ({ ...i, comment: k % 2 === 0 ? null : '' }));
+    const { data: id, error } = await leader.rpc('save_evaluation', { p_member_id: member.id, p_sunday: sunday, p_items: items, p_finalize: true });
+    expect(error).toBeNull();
+    const { data: ev } = await leader.from('evaluations').select('status, total_score').eq('id', id!).single();
+    expect(ev).toMatchObject({ status: 'finalized', total_score: 160 });
   });
 
   it('rejeita notas diferentes de 0, 20 ou 40', async () => {

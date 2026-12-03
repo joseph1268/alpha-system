@@ -3,7 +3,7 @@ import { Alert, Pressable, TextInput, View } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import type { EvaluationItemInput, Score } from '@alphas/types';
 import {
-  MAX_WEEKLY_SCORE, MIN_COMMENT_LENGTH, ServiceError, calculateTotal, currentSunday, findEvaluation, formatDateBR, getMember, isSunday,
+  MAX_WEEKLY_SCORE, ServiceError, calculateTotal, currentSunday, findEvaluation, formatDateBR, getMember, isSunday,
   listCategories, listScoreLevels, saveEvaluation, validateForFinalize,
 } from '@alphas/shared';
 import { supabase } from '@/lib/supabase';
@@ -108,12 +108,12 @@ export default function LaunchEvaluation() {
               })}
             </View>
             <TextInput
-              style={[inputStyle, { minHeight: 64, paddingTop: 10, textAlignVertical: 'top' }, miss?.missingComment ? { borderColor: colors.danger } : null]}
-              multiline maxLength={1000} value={it.comment} placeholder="Comentário obrigatório (claro e construtivo)" placeholderTextColor={colors.metalLight}
+              style={[inputStyle, { minHeight: 64, paddingTop: 10, textAlignVertical: 'top' }]}
+              multiline maxLength={1000} value={it.comment} placeholder="Comentário (opcional)" placeholderTextColor={colors.metalLight}
               accessibilityLabel={`Comentário de ${c.name}`}
               onChangeText={(t) => setItems((s) => ({ ...s, [c.id]: { ...it, comment: t } }))}
             />
-            {miss && <T variant="small" style={{ color: colors.danger }}>{miss.missingScore ? 'Escolha a pontuação. ' : ''}{miss.missingComment ? `Comentário com ao menos ${MIN_COMMENT_LENGTH} caracteres.` : ''}</T>}
+            {miss && <T variant="small" style={{ color: colors.danger }}>Escolha a pontuação.</T>}
           </Card>
         );
       })}

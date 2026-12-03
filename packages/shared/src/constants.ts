@@ -20,7 +20,6 @@ export const SCORE_OPTIONS = [0, 20, 40] as const;
 export const MAX_SCORE_PER_CATEGORY = 40;
 export const CATEGORY_COUNT = 8;
 export const MAX_WEEKLY_SCORE = MAX_SCORE_PER_CATEGORY * CATEGORY_COUNT; // 320
-export const MIN_COMMENT_LENGTH = 5;
 export const MAX_COMMENT_LENGTH = 1000;
 
 /** Chaves das 8 categorias obrigatórias (ordem oficial). */

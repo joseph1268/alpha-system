@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Check, FileWarning, Save, SendHorizonal } from 'lucide-react';
 import type { EvaluationCategory, EvaluationItemInput, Score, ScoreLevel } from '@alphas/types';
-import { MAX_WEEKLY_SCORE, MIN_COMMENT_LENGTH, calculateTotal, formatLongDate, validateForFinalize } from '@alphas/shared';
+import { MAX_WEEKLY_SCORE, calculateTotal, formatLongDate, validateForFinalize } from '@alphas/shared';
 import { Button } from '@/components/ui/button';
 import { Textarea, Field } from '@/components/ui/field';
 import { ErrorNote, InfoNote } from '@/components/ui/states';
@@ -130,7 +130,7 @@ export function EvaluationForm({
               id={`cat-${c.id}`}
               className={cn(
                 'rounded-[var(--radius-panel)] border bg-graphite p-4 transition-colors',
-                miss ? 'border-danger/70' : item.score !== null && commentLen >= MIN_COMMENT_LENGTH ? 'border-success/40' : 'border-metal/70',
+                miss ? 'border-danger/70' : item.score !== null ? 'border-success/40' : 'border-metal/70',
               )}
             >
               <div className="mb-3 flex items-start justify-between gap-3">
@@ -141,7 +141,7 @@ export function EvaluationForm({
                   </h3>
                   {c.description && <p className="mt-0.5 text-[12.5px] text-mist">{c.description}</p>}
                 </div>
-                {item.score !== null && commentLen >= MIN_COMMENT_LENGTH && <Check className="size-5 shrink-0 text-success" aria-label="Categoria completa" />}
+                {item.score !== null && <Check className="size-5 shrink-0 text-success" aria-label="Categoria completa" />}
               </div>
 
               <div role="radiogroup" aria-label={`Pontuação de ${c.name}`} className="grid grid-cols-3 gap-2">
@@ -169,10 +169,9 @@ export function EvaluationForm({
               {miss?.missingScore && <p className="mt-1.5 text-[12.5px] text-danger" role="alert">Escolha a pontuação.</p>}
 
               <Field
-                label="Comentário (obrigatório)"
+                label="Comentário (opcional)"
                 htmlFor={`comment-${c.id}`}
                 className="mt-3"
-                error={miss?.missingComment ? `Explique o motivo da pontuação (mín. ${MIN_COMMENT_LENGTH} caracteres).` : undefined}
                 hint={`Seja claro, construtivo e respeitoso. ${commentLen}/1000`}
               >
                 <Textarea
@@ -181,7 +180,6 @@ export function EvaluationForm({
                   maxLength={1000}
                   rows={2}
                   className="min-h-[64px]"
-                  aria-invalid={!!miss?.missingComment}
                   placeholder={item.score === 40 ? 'Ex.: Cumpriu totalmente e demonstrou comprometimento.' : item.score === 20 ? 'Ex.: Cumpriu em parte. Precisa ter mais atenção em…' : 'Descreva o que aconteceu e como melhorar.'}
                   onChange={(e) => update(c.id, { comment: e.target.value })}
                 />

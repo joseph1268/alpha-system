@@ -29,7 +29,7 @@ export async function saveEvaluationAction(input: {
   const parsed = input.finalize ? evaluationFinalSchema.safeParse(payload) : evaluationDraftSchema.safeParse(payload);
   if (!parsed.success) {
     return fail(
-      input.finalize ? 'Para finalizar, preencha a pontuação e o comentário (mín. 5 caracteres) de todas as categorias.' : 'Dados inválidos.',
+      input.finalize ? 'Para finalizar, escolha a pontuação de todas as categorias.' : 'Dados inválidos.',
       fieldErrors(parsed.error),
     );
   }

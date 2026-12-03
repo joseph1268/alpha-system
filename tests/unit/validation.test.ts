@@ -30,14 +30,16 @@ describe('validação de integrantes', () => {
 
 describe('validação de avaliações', () => {
   const items = Array.from({ length: 8 }, (_, i) => ({ category_id: uuid(i + 1), score: 40, comment: 'Muito bem, parabéns!' }));
-  it('exige domingo, 8 categorias, notas válidas e comentários', () => {
+  it('exige domingo, 8 categorias e notas válidas; comentário opcional', () => {
     expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-29', items }).success).toBe(true);
     expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-30', items }).success).toBe(false);
     expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-29', items: items.slice(1) }).success).toBe(false);
     const bad = items.map((i, k) => (k === 0 ? { ...i, score: 30 } : i));
     expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-29', items: bad }).success).toBe(false);
-    const noComment = items.map((i, k) => (k === 0 ? { ...i, comment: '' } : i));
-    expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-29', items: noComment }).success).toBe(false);
+    const noComment = items.map((i, k) => (k === 0 ? { ...i, comment: '' } : k === 1 ? { ...i, comment: null } : i));
+    expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-29', items: noComment }).success).toBe(true);
+    const tooLong = items.map((i, k) => (k === 0 ? { ...i, comment: 'x'.repeat(1001) } : i));
+    expect(evaluationFinalSchema.safeParse({ member_id: uuid(99), sunday_date: '2026-11-29', items: tooLong }).success).toBe(false);
   });
 });
 

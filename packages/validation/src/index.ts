@@ -8,7 +8,6 @@ import {
   MAX_COMMENT_LENGTH,
   MAX_IMAGE_BYTES,
   MEMBER_CLASSES,
-  MIN_COMMENT_LENGTH,
   USERNAME_RE,
   isISODate,
   isSunday,
@@ -149,11 +148,6 @@ export const evaluationFinalSchema = evaluationDraftSchema.extend({
     .array(
       evaluationItemSchema.extend({
         score: scoreSchema,
-        comment: z
-          .string({ error: 'Comentário obrigatório.' })
-          .trim()
-          .min(MIN_COMMENT_LENGTH, `Comentário obrigatório (mín. ${MIN_COMMENT_LENGTH} caracteres).`)
-          .max(MAX_COMMENT_LENGTH),
       }),
     )
     .length(8, 'Preencha as oito categorias.'),

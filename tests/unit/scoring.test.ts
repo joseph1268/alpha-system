@@ -24,21 +24,20 @@ describe('pontuação', () => {
     expect(calculateTotal([{ score: 40 }, { score: null }, { score: 20 }])).toBe(60);
   });
 
-  it('exige nota e comentário em todas as categorias para finalizar', () => {
+  it('exige nota em todas as categorias para finalizar', () => {
     expect(validateForFinalize(full(40), cats).ok).toBe(true);
 
     const items = full(40);
-    items[2] = { ...items[2]!, comment: '  ' };
     items[5] = { ...items[5]!, score: null as unknown as 40 };
     const result = validateForFinalize(items.slice(0, 7), cats);
     expect(result.ok).toBe(false);
-    expect(result.missing.map((m) => m.category_id)).toEqual(['c3', 'c6', 'c8']);
-    expect(result.missing[0]).toMatchObject({ missingComment: true, missingScore: false });
-    expect(result.missing[1]).toMatchObject({ missingScore: true });
+    expect(result.missing.map((m) => m.category_id)).toEqual(['c6', 'c8']);
+    expect(result.missing[0]).toMatchObject({ missingScore: true });
   });
 
-  it('comentário muito curto não é aceito', () => {
-    expect(validateForFinalize(full(40, 'ok'), cats).ok).toBe(false);
+  it('comentário é opcional (vazio ou curto é aceito)', () => {
+    expect(validateForFinalize(full(40, ''), cats).ok).toBe(true);
+    expect(validateForFinalize(full(40, 'ok'), cats).ok).toBe(true);
   });
 
   it('percentual e faixas de desempenho', () => {

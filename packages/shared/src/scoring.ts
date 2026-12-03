@@ -5,7 +5,6 @@
 import {
   MAX_SCORE_PER_CATEGORY,
   MAX_WEEKLY_SCORE,
-  MIN_COMMENT_LENGTH,
   SCORE_OPTIONS,
 } from './constants';
 
@@ -51,7 +50,6 @@ export interface MissingItem {
   category_id: string;
   name: string;
   missingScore: boolean;
-  missingComment: boolean;
 }
 
 export interface FinalizeValidation {
@@ -62,7 +60,7 @@ export interface FinalizeValidation {
 
 /**
  * Valida se uma avaliação pode ser finalizada: todas as categorias com nota
- * válida (0, 20, 40) e comentário com ao menos MIN_COMMENT_LENGTH caracteres.
+ * válida (0, 20, 40). O comentário é opcional.
  */
 export function validateForFinalize(
   items: ReadonlyArray<ScorableItem>,
@@ -73,9 +71,8 @@ export function validateForFinalize(
   for (const c of categories) {
     const item = byCategory.get(c.id);
     const missingScore = !item || !isValidScore(item.score);
-    const missingComment = !item || (item.comment ?? '').trim().length < MIN_COMMENT_LENGTH;
-    if (missingScore || missingComment) {
-      missing.push({ category_id: c.id, name: c.name, missingScore, missingComment });
+    if (missingScore) {
+      missing.push({ category_id: c.id, name: c.name, missingScore });
     }
   }
   return { ok: missing.length === 0, missing, total: calculateTotal(items) };
