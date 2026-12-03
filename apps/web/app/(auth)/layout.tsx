@@ -13,7 +13,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="relative mx-auto grid min-h-dvh max-w-6xl grid-cols-1 items-center gap-10 px-4 py-10 lg:grid-cols-[1.1fr_1fr] lg:px-8">
         <div className="flex flex-col items-center text-center">
           <h1 className="sr-only">{unit.appName}</h1>
-          <Crest priority className="crest-fade w-[280px] sm:w-[340px] lg:w-[460px] motion-safe:animate-rise" />
+          <div className="crest-halo relative">
+            <Crest priority className="relative crest-fade w-[280px] sm:w-[340px] lg:w-[460px] motion-safe:animate-rise" />
+          </div>
           <p className="mt-2 text-sm text-mist">{CLUB_NAME}{` · Unidade ${unit.unitName}`}</p>
         </div>
         <div className="w-full max-w-md justify-self-center lg:justify-self-end">

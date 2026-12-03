@@ -82,6 +82,15 @@ body {
   mask-composite: intersect;
 }
 
+/* Leoas: o céu vinho é mais claro que o fundo preto da arte; um halo escuro
+   atrás do brasão funde as bordas. (Nas Alphas o cenário já é quase preto.) */
+:root[data-unit='leoas'] .crest-halo::before {
+  content: '';
+  position: absolute;
+  inset: -14% -18%;
+  background: radial-gradient(closest-side, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent);
+}
+
 .font-display {
   font-family: var(--font-display);
   letter-spacing: 0.01em;
