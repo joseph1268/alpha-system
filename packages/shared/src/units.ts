@@ -134,3 +134,39 @@ export function getUnit(key?: string | null): UnitProfile {
   if (!(k in UNITS)) throw new Error(`Unidade desconhecida: "${k}". Use alphas ou leoas em NEXT_PUBLIC_UNIT.`);
   return UNITS[k as UnitKey];
 }
+
+export interface PwaManifest {
+  name: string;
+  short_name: string;
+  description: string;
+  lang: string;
+  start_url: string;
+  scope: string;
+  display: 'standalone';
+  orientation: 'portrait';
+  background_color: string;
+  theme_color: string;
+  icons: { src: string; sizes: string; type: 'image/png'; purpose?: 'any' | 'maskable' }[];
+}
+
+/** Manifesto do app instalável ("Adicionar à tela inicial") da unidade. */
+export function pwaManifest(unit: UnitProfile): PwaManifest {
+  const icon = (name: string) => `/brand/${unit.key}-${name}.png`;
+  return {
+    name: unit.appName,
+    short_name: unit.unitName,
+    description: `Gestão da Unidade ${unit.unitName} — Clube de Desbravadores Esperança.`,
+    lang: 'pt-BR',
+    start_url: '/dashboard',
+    scope: '/',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: unit.palette.abyss,
+    theme_color: unit.palette.abyss,
+    icons: [
+      { src: icon('pwa-192'), sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: icon('pwa-512'), sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: icon('pwa-maskable'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  };
+}

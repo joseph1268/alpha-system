@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: { default: unit.appName, template: `%s · ${unit.appName}` },
   description: `Gestão da Unidade ${unit.unitName} — Clube de Desbravadores Esperança.`,
   icons: { icon: unit.assets.icon, apple: unit.assets.appleIcon },
+  // Aberto pela tela inicial do iPhone: tela cheia, com o nome curto da unidade
+  appleWebApp: { capable: true, title: unit.unitName, statusBarStyle: 'black-translucent' },
   robots: { index: false, follow: false },
 };
 
