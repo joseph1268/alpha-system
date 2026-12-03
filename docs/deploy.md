@@ -67,6 +67,52 @@ npx eas-cli build --platform android
 
 Para push, siga [notificacoes-push.md](notificacoes-push.md).
 
+## Unidades (Alphas e Leoas)
+
+O mesmo código e o mesmo projeto Supabase atendem mais de uma unidade. Cada
+unidade tem um site próprio na Vercel e um schema próprio no banco:
+
+| Unidade | `NEXT_PUBLIC_UNIT` | Schema | Domínio de login | Buckets |
+|---|---|---|---|---|
+| Alphas | `alphas` (ou vazio) | `public` / `private` | `alphas.local` | `member-photos`, … |
+| Leoas | `leoas` | `leoas` / `leoas_private` | `leoas.local` | `leoas-member-photos`, … |
+
+- Textos, imagens e cores de cada unidade ficam em `packages/shared/src/units.ts`.
+- Contas novas recebem `user_metadata.unit`, e o perfil é criado só no schema
+  daquela unidade. Uma conta de uma unidade é recusada no site da outra.
+- O mesmo e-mail só pode existir uma vez no banco. Quem lidera as duas unidades
+  precisa de um e-mail para cada.
+
+### Publicar o site de uma unidade
+
+1. Na Vercel, crie um projeto a partir do mesmo repositório, com raiz `apps/web`.
+   Use as mesmas variáveis do Supabase e acrescente `NEXT_PUBLIC_UNIT`,
+   `NEXT_PUBLIC_LOGIN_DOMAIN` e `NEXT_PUBLIC_SITE_URL` da unidade.
+2. No Supabase, em Authentication › URL Configuration, acrescente
+   `https://<site-da-unidade>/auth/callback` às Redirect URLs.
+3. Garanta que o schema da unidade está exposto na API (Settings › API ›
+   Exposed schemas: `public, graphql_public, leoas`).
+4. Crie a primeira liderança da unidade:
+
+```bash
+SITE_URL=https://<site-da-unidade> pnpm bootstrap:leader --unit leoas --email lider@exemplo.com --name "Nome"
+```
+
+### Mudanças no banco (toda migration nova)
+
+O schema das Leoas foi gerado das migrations das Alphas
+(`supabase/migrations/20261203000200_leoas_schema.sql`). A cada migration nova
+das Alphas, gere a versão das Leoas com um número de versão maior e aplique as
+duas:
+
+```bash
+node scripts/gen-unit-schema.mjs leoas 20270101000100_minha_mudanca.sql 20270101000101_leoas_minha_mudanca.sql
+```
+
+Para conferir o isolamento entre unidades, rode
+`supabase/tests/leoas_isolation.sql` entre `begin;` e `rollback;`. Todas as
+linhas devem vir com `ok = true`.
+
 ## Checklist pós-publicação
 
 - [ ] Login do líder e troca de senha

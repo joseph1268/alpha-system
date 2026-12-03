@@ -3,7 +3,10 @@
  * ALPHAS SYSTEM — Cadastro seguro do PRIMEIRO líder administrador.
  *
  * Uso:
- *   pnpm bootstrap:leader --email lider@exemplo.com --name "Nome do Líder"
+ *   pnpm bootstrap:leader --email lider@exemplo.com --name "Nome do Líder" [--unit leoas]
+ *
+ * --unit escolhe a unidade (padrão: alphas). Use o SITE_URL do site daquela
+ * unidade, para o link de definição de senha abrir no lugar certo.
  *
  * Requer (em .env ou no ambiente, NUNCA no frontend):
  *   SUPABASE_URL (ou NEXT_PUBLIC_SUPABASE_URL)
@@ -23,6 +26,9 @@ function arg(name) {
   return i > -1 ? process.argv[i + 1] : undefined;
 }
 
+// Mesmo mapeamento de packages/shared/src/units.ts (schema de cada unidade).
+const UNIT_SCHEMAS = { alphas: 'public', leoas: 'leoas' };
+
 const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const siteUrl = (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
@@ -34,11 +40,17 @@ function fail(msg) {
   process.exit(1);
 }
 
+const unit = (arg('unit') ?? 'alphas').trim().toLowerCase();
+if (!(unit in UNIT_SCHEMAS)) fail(`Unidade desconhecida: "${unit}". Use: ${Object.keys(UNIT_SCHEMAS).join(', ')}.`);
+
 if (!url || !serviceKey) fail('Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (veja .env.example).');
 if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail('Informe um e-mail válido: --email lider@exemplo.com');
 if (!name || name.length < 3) fail('Informe o nome: --name "Nome do Líder"');
 
-const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const admin = createClient(url, serviceKey, {
+  auth: { persistSession: false, autoRefreshToken: false },
+  db: { schema: UNIT_SCHEMAS[unit] },
+});
 
 const { count, error: countError } = await admin
   .from('profiles')
@@ -54,7 +66,7 @@ const { data: created, error: createError } = await admin.auth.admin.createUser(
   email,
   email_confirm: true,
   app_metadata: { role: 'leader' },
-  user_metadata: { full_name: name },
+  user_metadata: { full_name: name, unit },
 });
 if (createError) fail(`Erro ao criar usuário: ${createError.message}`);
 
@@ -69,7 +81,7 @@ const { data: profile } = await admin.from('profiles').select('role').eq('id', c
 if (profile?.role !== 'leader') fail('O perfil não recebeu o papel de líder. Verifique as migrations.');
 
 console.log(`
-✔ Primeiro líder criado: ${name} <${email}>
+✔ Primeira liderança da unidade ${unit} criada: ${name} <${email}>
 
   Envie o link abaixo SOMENTE ao próprio líder (uso único, expira em 1 hora).
   Ao abrir, ele definirá a própria senha:
